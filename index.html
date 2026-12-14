@@ -4,76 +4,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>SCENA - Mini seriale AI</title>
+<meta name="theme-color" content="#09080b">
+<title>SCENA – Povești fără limite</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:22px;display:flex;justify-content:space-between;border-bottom:1px solid #333}
-.logo{font-size:28px;font-weight:bold;letter-spacing:4px}
-.logo span{color:#d6a64b}
-main{padding:18px}
-.hero{padding:25px;border-radius:15px;min-height:240px;background:linear-gradient(140deg,#55304d,#17101d);display:flex;flex-direction:column;justify-content:end}
-.hero h1{font-size:30px;margin:12px 0}
-.hero p{color:#ddd;line-height:1.5}
-button{border:0;border-radius:8px;padding:12px;background:#d6a64b;color:#111;font-weight:bold}
-h2{font-size:21px;margin-top:30px}
-.categories{display:flex;gap:8px;overflow-x:auto}
-.categories button{white-space:nowrap;background:#252525;color:white}
-.categories button.active{background:#d6a64b;color:#111}
-.catalog{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.poster{height:190px;border-radius:10px;padding:12px;display:flex;align-items:end;background:linear-gradient(140deg,#64466e,#17101d)}
-.p2{background:linear-gradient(140deg,#914a43,#211219)}
-.p3{background:linear-gradient(140deg,#315968,#10151b)}
-.p4{background:linear-gradient(140deg,#8c7138,#211a12)}
-.p5{background:linear-gradient(140deg,#743c59,#17121b)}
-.p6{background:linear-gradient(140deg,#344d70,#111722)}
-.poster b{font-size:17px}
-.info{padding:7px 2px}
-.info small{color:#aaa}
-.info h3{margin:4px 0}
-footer{text-align:center;color:#888;padding:25px}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#09080b;
+ color:#f5f0e8;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
+}
+:root{--gold:#d8b36b;--muted:#aaa1a0;--wine:#501c30}
+header{
+ height:70px;padding:0 20px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #282127;
+ background:#0b090d;
+ position:sticky;top:0;z-index:10;
+}
+.logo{
+ font-family:Georgia,serif;
+ font-size:29px;letter-spacing:3px;
+ color:var(--gold);
+}
+.header-icons{display:flex;gap:18px;font-size:20px}
+.header-icons a{color:white;text-decoration:none}
+main{max-width:1100px;margin:auto}
+.hero{
+ min-height:390px;padding:35px 24px;
+ display:flex;flex-direction:column;
+ justify-content:flex-end;
+ background:
+ radial-gradient(ellipse at 75% 30%,#783c48 0%,transparent 42%),
+ linear-gradient(110deg,#100c12 5%,#321b2b 55%,#09080b 100%);
+ position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"♛";
+ position:absolute;right:5%;top:5%;
+ font-size:190px;color:#e3c17b;
+ opacity:.12;
+}
+.hero-content{position:relative;z-index:1;max-width:470px}
+.tag{
+ color:var(--gold);font-size:11px;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:clamp(38px,8vw,60px);
+ line-height:1.02;margin:15px 0;
+ color:#f0d39a;
+}
+.hero p{color:#d2c8ca;line-height:1.5}
+.primary{
+ display:inline-block;
+ padding:12px 20px;
+ border-radius:30px;
+ background:var(--gold);color:#17110a;
+ text-decoration:none;font-size:13px;
+ font-weight:bold;
+}
+.secondary{
+ display:inline-block;padding:11px 18px;
+ border:1px solid #8e754e;
+ border-radius:30px;color:var(--gold);
+ text-decoration:none;font-size:12px;
+ margin-left:7px;
+}
+.section{padding:24px 18px 5px}
+.section-head{
+ display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:15px;
+}
+h2{font-family:Georgia,serif;font-size:23px;margin:0}
+.see-all{color:var(--gold);font-size:12px;text-decoration:none}
+.categories{
+ display:flex;gap:9px;overflow-x:auto;
+ padding-bottom:8px;
+}
+.categories button{
+ flex-shrink:0;border:1px solid #302832;
+ border-radius:22px;background:#171319;
+ color:#ddd;padding:10px 15px;
+ font-size:12px;
+}
+.categories button.active{
+ border-color:var(--gold);color:var(--gold);
+ background:#292018;
+}
+.catalog{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px;
+}
+.card{min-width:0;text-decoration:none;color:white}
+.poster{
+ height:190px;border-radius:9px;
+ display:flex;align-items:flex-end;
+ padding:12px;overflow:hidden;
+ position:relative;
+ background:linear-gradient(145deg,#66384b,#17101b 75%);
+ border:1px solid #352632;
+}
+.poster:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent 25%,#09080b 100%);
+}
+.poster b{
+ position:relative;z-index:1;
+ font-family:Georgia,serif;
+ font-size:17px;line-height:1.1;
+ color:#f0d39a;
+}
+.p2{background:linear-gradient(145deg,#a15a4c,#24131b)}
+.p3{background:linear-gradient(145deg,#28546b,#11141d)}
+.p4{background:linear-gradient(145deg,#80623c,#17121b)}
+.p5{background:linear-gradient(145deg,#63334d,#17101b)}
+.p6{background:linear-gradient(145deg,#354d72,#101522)}
+.info{padding:9px 2px}
+.info h3{font-size:13px;margin:0 0 5px}
+.info small{font-size:11px;color:var(--muted)}
+.vip-poster{
+ height:165px;border-radius:9px;
+ padding:10px;display:flex;
+ align-items:flex-end;
+ background:linear-gradient(145deg,#4b344d,#111019);
+ border:1px solid #80613d;
+ position:relative;
+}
+.vip-poster:before{
+ content:"VIP";position:absolute;top:9px;left:9px;
+ background:var(--gold);color:#17110a;
+ padding:4px 7px;border-radius:4px;
+ font-size:10px;font-weight:bold;
+}
+.vip-poster b{
+ font-family:Georgia,serif;
+ color:#f1d49a;font-size:17px;
+}
+.wheel{
+ margin:25px 16px;
+ border:1px solid #77552f;
+ border-radius:12px;
+ padding:19px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+ background:linear-gradient(110deg,#25120f,#100c10);
+}
+.wheel-title{font-family:Georgia,serif;color:var(--gold);font-size:22px}
+.wheel p{color:#c6b9b0;font-size:12px;margin:6px 0}
+.wheel-icon{font-size:43px}
+.wheel a{
+ color:var(--gold);border:1px solid #80613d;
+ padding:9px 12px;border-radius:22px;
+ text-decoration:none;font-size:11px;white-space:nowrap;
+}
+.vip-banner{
+ margin:25px 16px;padding:20px;
+ border:1px solid #8b693b;border-radius:10px;
+ background:linear-gradient(120deg,#301a29,#120e14);
+}
+.vip-banner h2{color:var(--gold)}
+.vip-banner p{color:#c7bfc1;font-size:13px;line-height:1.5}
+footer{
+ text-align:center;padding:30px 15px;
+ color:#766e75;font-size:11px;
+ border-top:1px solid #282127;
+}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;
+ height:68px;background:#100d12;
+ border-top:1px solid #302630;
+ display:flex;justify-content:space-around;
+ align-items:center;z-index:20;
+}
+.bottom-nav a{
+ text-decoration:none;color:#a49aa2;
+ display:flex;flex-direction:column;
+ align-items:center;gap:4px;font-size:10px;
+}
+.bottom-nav .active{color:var(--gold)}
+.bottom-nav span{font-size:19px}
+@media(min-width:650px){
+ .hero{min-height:460px;padding:55px}
+ .catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .poster{height:240px}
+ .section{padding-left:30px;padding-right:30px}
+ .wheel,.vip-banner{margin-left:30px;margin-right:30px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">SCENA<span>.</span></div>
-<span>RO</span>
+ <div class="logo">SCENA.</div>
+ <div class="header-icons">
+  <a href="#categorii">⌕</a>
+  <a href="#vip">♛</a>
+  <a href="#profil">◉</a>
+ </div>
 </header>
+
 <main>
+
 <section class="hero">
-<small>SCENA ORIGINAL • FANTASY</small>
-<h1>Regatul umbrelor</h1>
-<p>O iubire interzisă. Un regat blestemat. Un secret care poate schimba lumea.</p>
-<button onclick="window.location.href='regatul.html'">▶ DESCOPERĂ SERIALUL</button>
+ <div class="hero-content">
+  <div class="tag">♛ SCENA ORIGINAL • FANTASY</div>
+  <h1>Regatul<br>Umbrelor</h1>
+  <p>Un secret. Un regat. O moștenitoare.</p>
+  <a class="primary" href="regatul.html">▶ Vezi serialul</a>
+  <a class="secondary" href="#categorii">Explorează</a>
+ </div>
 </section>
-<h2>Explorează poveștile</h2>
-<div class="categories">
-<button class="active" onclick="filter('Toate',this)">Toate</button>
-<button onclick="filter('Fantasy',this)">Fantasy</button>
-<button onclick="filter('Romance',this)">Romance</button>
-<button onclick="filter('Drama',this)">Dramă</button>
-<button onclick="filter('Mister',this)">Mister</button>
+
+<section class="section" id="categorii">
+ <div class="section-head">
+  <h2>Categorii</h2>
+ </div>
+ <div class="categories">
+  <button class="active" onclick="filter('Toate',this)">Toate</button>
+  <button onclick="filter('Drama',this)">Dramă</button>
+  <button onclick="filter('Romantic',this)">Romantic</button>
+  <button onclick="filter('SF',this)">SF</button>
+  <button onclick="filter('Thriller',this)">Thriller</button>
+  <button onclick="filter('Fantasy',this)">Fantasy</button>
+  <button onclick="filter('Actiune',this)">Acțiune</button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <h2>Seriale recomandate</h2>
+  <a class="see-all" href="#categorii">Explorează →</a>
+ </div>
+
+ <div class="catalog" id="catalog">
+  <a class="card" data-cat="Fantasy" href="regatul.html">
+   <div class="poster"><b>REGATUL UMBRELOR</b></div>
+   <div class="info"><h3>Regatul Umbrelor</h3><small>Fantasy • SCENA Original</small></div>
+  </a>
+
+  <a class="card" data-cat="Romantic" href="serial.html">
+   <div class="poster p2"><b>JOCUL IUBIRII</b></div>
+   <div class="info"><h3>Jocul Iubirii</h3><small>Romantic • Serial</small></div>
+  </a>
+
+  <a class="card" data-cat="Drama" href="serial.html">
+   <div class="poster p3"><b>TRĂDAREA</b></div>
+   <div class="info"><h3>Trădarea</h3><small>Dramă • Serial</small></div>
+  </a>
+
+  <a class="card" data-cat="Thriller" href="serial.html">
+   <div class="poster p4"><b>ULTIMUL SECRET</b></div>
+   <div class="info"><h3>Ultimul Secret</h3><small>Thriller • Serial</small></div>
+  </a>
+
+  <a class="card" data-cat="Romantic" href="serial.html">
+   <div class="poster p5"><b>DINCOLO DE NOI</b></div>
+   <div class="info"><h3>Dincolo de Noi</h3><small>Romantic • Serial</small></div>
+  </a>
+
+  <a class="card" data-cat="SF" href="serial.html">
+   <div class="poster p6"><b>LUMEA DE DINCOLO</b></div>
+   <div class="info"><h3>Lumea de Dincolo</h3><small>SF • Serial</small></div>
+  </a>
+ </div>
+</section>
+
+<section class="section" id="vip">
+ <div class="section-head">
+  <h2>♛ Filme VIP</h2>
+  <span class="see-all">Exclusive</span>
+ </div>
+ <div class="catalog">
+  <div class="card">
+   <div class="vip-poster"><b>ULTIMUL REGAT</b></div>
+   <div class="info"><small>VIP Original • Film</small></div>
+  </div>
+  <div class="card">
+   <div class="vip-poster p3"><b>DINCOLO DE STELE</b></div>
+   <div class="info"><small>VIP Original • SF</small></div>
+  </div>
+  <div class="card">
+   <div class="vip-poster p2"><b>JURĂMÂNTUL</b></div>
+   <div class="info"><small>VIP Original • Dramă</small></div>
+  </div>
+ </div>
+</section>
+
+<div class="wheel" id="roata">
+ <div>
+  <div class="wheel-title">🎡 Lucky Wheel</div>
+  <p>Încearcă-ți norocul!</p>
+ </div>
+ <a href="#roata">În curând →</a>
 </div>
-<h2>Seriale recomandate</h2>
-<section class="catalog" id="catalog">
-<article data-cat="Fantasy" onclick="window.location.href='serial.html'" style="cursor:pointer"><div class="poster"><b>REGATUL UMBRELOR</b></div><div class="info"><h3>Regatul umbrelor</h3><small>Fantasy • 20 episoade</small></div></article>
-<article data-cat="Romance"><div class="poster p2"><b>JOCUL IUBIRII</b></div><div class="info"><h3>Jocul iubirii</h3><small>Romance • 24 episoade</small></div></article>
-<article data-cat="Drama"><div class="poster p3"><b>TRĂDAREA</b></div><div class="info"><h3>Trădarea</h3><small>Dramă • 18 episoade</small></div></article>
-<article data-cat="Mister"><div class="poster p4"><b>ULTIMUL SECRET</b></div><div class="info"><h3>Ultimul secret</h3><small>Mister • 16 episoade</small></div></article>
-<article data-cat="Romance"><div class="poster p5"><b>DINCOLO DE NOI</b></div><div class="info"><h3>Dincolo de noi</h3><small>Romance • 22 episoade</small></div></article>
-<article data-cat="Fantasy"><div class="poster p6"><b>LUMEA DE DINCOLO</b></div><div class="info"><h3>Lumea de dincolo</h3><small>Fantasy • 15 episoade</small></div></article>
-</section>
+
+<div class="vip-banner">
+ <h2>SCENA VIP</h2>
+ <p>Descoperă producții exclusive și povești originale de 40–50 de minute.</p>
+ <a class="primary" href="#vip">Descoperă VIP</a>
+</div>
+
 </main>
-<footer>SCENA © 2026 • Povești fără limite</footer>
+
+<footer>
+ SCENA © 2026 • Povești fără limite
+</footer>
+
+<nav class="bottom-nav">
+ <a class="active" href="#"><span>⌂</span>Acasă</a>
+ <a href="#categorii"><span>▣</span>Seriale</a>
+ <a href="#vip"><span>♛</span>VIP</a>
+ <a href="#roata"><span>◉</span>Premii</a>
+ <a href="#profil"><span>●</span>Profil</a>
+</nav>
+
 <script>
 function filter(cat,btn){
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.querySelectorAll('#catalog article').forEach(item=>{
-item.style.display=cat==='Toate'||item.dataset.cat===cat?'block':'none';
-});
+ document.querySelectorAll('.categories button')
+ .forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+
+ document.querySelectorAll('#catalog .card')
+ .forEach(item=>{
+  item.style.display=
+   cat==='Toate'||item.dataset.cat===cat
+   ?'block':'none';
+ });
 }
 </script>
+
 </body>
 </html>

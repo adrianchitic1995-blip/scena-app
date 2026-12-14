@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SCENA - Mini seriale AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:22px;display:flex;justify-content:space-between;border-bottom:1px solid #333}
+.logo{font-size:28px;font-weight:bold;letter-spacing:4px}
+.logo span{color:#d6a64b}
+main{padding:18px}
+.hero{padding:25px;border-radius:15px;min-height:240px;background:linear-gradient(140deg,#55304d,#17101d);display:flex;flex-direction:column;justify-content:end}
+.hero h1{font-size:30px;margin:12px 0}
+.hero p{color:#ddd;line-height:1.5}
+button{border:0;border-radius:8px;padding:12px;background:#d6a64b;color:#111;font-weight:bold}
+h2{font-size:21px;margin-top:30px}
+.categories{display:flex;gap:8px;overflow-x:auto}
+.categories button{white-space:nowrap;background:#252525;color:white}
+.categories button.active{background:#d6a64b;color:#111}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.poster{height:190px;border-radius:10px;padding:12px;display:flex;align-items:end;background:linear-gradient(140deg,#64466e,#17101d)}
+.p2{background:linear-gradient(140deg,#914a43,#211219)}
+.p3{background:linear-gradient(140deg,#315968,#10151b)}
+.p4{background:linear-gradient(140deg,#8c7138,#211a12)}
+.p5{background:linear-gradient(140deg,#743c59,#17121b)}
+.p6{background:linear-gradient(140deg,#344d70,#111722)}
+.poster b{font-size:17px}
+.info{padding:7px 2px}
+.info small{color:#aaa}
+.info h3{margin:4px 0}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SCENA<span>.</span></div>
+<span>RO</span>
+</header>
+<main>
+<section class="hero">
+<small>SCENA ORIGINAL • FANTASY</small>
+<h1>Regatul umbrelor</h1>
+<p>O iubire interzisă. Un regat blestemat. Un secret care poate schimba lumea.</p>
+<button onclick="alert('Primul episod va apărea în curând!')">▶ DESCOPERĂ SERIALUL</button>
+</section>
+<h2>Explorează poveștile</h2>
+<div class="categories">
+<button class="active" onclick="filter('Toate',this)">Toate</button>
+<button onclick="filter('Fantasy',this)">Fantasy</button>
+<button onclick="filter('Romance',this)">Romance</button>
+<button onclick="filter('Drama',this)">Dramă</button>
+<button onclick="filter('Mister',this)">Mister</button>
+</div>
+<h2>Seriale recomandate</h2>
+<section class="catalog" id="catalog">
+<article data-cat="Fantasy"><div class="poster"><b>REGATUL UMBRELOR</b></div><div class="info"><h3>Regatul umbrelor</h3><small>Fantasy • 20 episoade</small></div></article>
+<article data-cat="Romance"><div class="poster p2"><b>JOCUL IUBIRII</b></div><div class="info"><h3>Jocul iubirii</h3><small>Romance • 24 episoade</small></div></article>
+<article data-cat="Drama"><div class="poster p3"><b>TRĂDAREA</b></div><div class="info"><h3>Trădarea</h3><small>Dramă • 18 episoade</small></div></article>
+<article data-cat="Mister"><div class="poster p4"><b>ULTIMUL SECRET</b></div><div class="info"><h3>Ultimul secret</h3><small>Mister • 16 episoade</small></div></article>
+<article data-cat="Romance"><div class="poster p5"><b>DINCOLO DE NOI</b></div><div class="info"><h3>Dincolo de noi</h3><small>Romance • 22 episoade</small></div></article>
+<article data-cat="Fantasy"><div class="poster p6"><b>LUMEA DE DINCOLO</b></div><div class="info"><h3>Lumea de dincolo</h3><small>Fantasy • 15 episoade</small></div></article>
+</section>
+</main>
+<footer>SCENA © 2026 • Povești fără limite</footer>
+<script>
+function filter(cat,btn){
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('#catalog article').forEach(item=>{
+item.style.display=cat==='Toate'||item.dataset.cat===cat?'block':'none';
+});
+}
+</script>
+</body>
+</html>

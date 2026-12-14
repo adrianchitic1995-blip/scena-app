@@ -129,7 +129,8 @@ h2{font-family:Georgia,serif;font-size:23px;margin:0}
 .info{padding:9px 2px}
 .info h3{font-size:13px;margin:0 0 5px}
 .info small{font-size:11px;color:var(--muted)}
-.vip-poster{
+.vip-poster{overflow: hidden;
+box-sizing: border-box;
  height:165px;border-radius:9px;
  padding:10px;display:flex;
  align-items:flex-end;
@@ -143,10 +144,21 @@ h2{font-family:Georgia,serif;font-size:23px;margin:0}
  padding:4px 7px;border-radius:4px;
  font-size:10px;font-weight:bold;
 }
-.vip-poster b{
- font-family:Georgia,serif;
- color:#f1d49a;font-size:17px;
+.vip-poster b {
+  font-family: Georgia, serif;
+  color: #f1d49a;
+  font-size: 15px;
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  position: absolute;
+  bottom: 18px;
+  left: 0;
 }
+
 .wheel{
  margin:25px 16px;
  border:1px solid #77552f;
@@ -292,7 +304,9 @@ footer{
    <div class="info"><small>VIP Original • SF</small></div>
   </div>
   <div class="card">
-   <div class="vip-poster p2"><b>JURĂMÂNTUL</b></div>
+   <div class="vip-poster p2">
+  <b>JURĂMÂNTUL</b>
+   </div>
    <div class="info"><small>VIP Original • Dramă</small></div>
   </div>
  </div>

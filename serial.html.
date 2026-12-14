@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENA - Primul serial</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{padding:20px;font-size:26px;font-weight:bold;color:#e5b65c}
+.hero{padding:35px 22px 25px;background:linear-gradient(180deg,#34202d,#101014)}
+.tag{color:#e5b65c;font-size:12px;letter-spacing:2px}
+h1{font-size:34px;margin:12px 0}
+p{color:#c6c3ca;line-height:1.6}
+button{border:0;border-radius:8px;padding:13px 20px;background:#e5b65c;color:#17120b;font-weight:bold;font-size:15px}
+section{padding:20px}
+.episode{display:flex;align-items:center;gap:14px;background:#1c1c23;padding:12px;margin:12px 0;border-radius:10px}
+.number{font-size:25px;color:#e5b65c}
+.episode p{margin:5px 0;font-size:13px}
+footer{text-align:center;padding:30px;color:#777}
+</style>
+</head>
+<body>
+<header>SCENA</header>
+<div class="hero">
+<div class="tag">UN SERIAL ORIGINAL SCENA</div>
+<h1>Dincolo de Adevăr</h1>
+<p>Un secret ascuns. O iubire imposibilă. O minciună care poate schimba totul. Descoperă primul nostru serial.</p>
+<button onclick="document.getElementById('episoade').scrollIntoView({behavior:'smooth'})">VEZI EPISOADELE</button>
+</div>
+<section id="episoade">
+<h2>Episoade</h2>
+<div class="episode">
+<div class="number">01</div>
+<div><b>Începutul</b><p>Totul începe cu un mesaj misterios.</p></div>
+</div>
+<div class="episode">
+<div class="number">02</div>
+<div><b>Secretul</b><p>Adevărul este mai aproape decât pare.</p></div>
+</div>
+<div class="episode">
+<div class="number">03</div>
+<div><b>Trădarea</b><p>Nimeni nu este ceea ce pare.</p></div>
+</div>
+</section>
+<footer>© 2026 SCENA · Povești care te țin aproape.</footer>
+</body>
+</html>

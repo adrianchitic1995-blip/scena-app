@@ -31,10 +31,10 @@ footer{text-align:center;padding:30px;color:#777}
 </div>
 <section id="episoade">
 <h2>Episoade</h2>
-<div class="episode">
+<a class="episode" href="player.html" style="text-decoration:none;color:white">
 <div class="number">01</div>
 <div><b>Începutul</b><p>Totul începe cu un mesaj misterios.</p></div>
-</div>
+</a>
 <div class="episode">
 <div class="number">02</div>
 <div><b>Secretul</b><p>Adevărul este mai aproape decât pare.</p></div>

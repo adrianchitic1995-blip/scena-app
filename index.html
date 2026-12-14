@@ -17,116 +17,164 @@ body{
  font-family:Arial,sans-serif;
  padding-bottom:85px;
 }
-:root{--gold:#d8b36b;--muted:#aaa1a0;--wine:#501c30}
+:root{
+ --gold:#d8b36b;
+ --muted:#aaa1a0;
+ --wine:#501c30;
+ --panel:#151116;
+}
+a{color:inherit}
 header{
- height:70px;padding:0 20px;
- display:flex;align-items:center;
+ height:68px;
+ padding:0 20px;
+ display:flex;
+ align-items:center;
  justify-content:space-between;
  border-bottom:1px solid #282127;
- background:#0b090d;
- position:sticky;top:0;z-index:10;
+ background:rgba(11,9,13,.97);
+ position:sticky;
+ top:0;
+ z-index:20;
+ backdrop-filter:blur(12px);
 }
 .logo{
  font-family:Georgia,serif;
- font-size:29px;letter-spacing:3px;
+ font-size:27px;
+ letter-spacing:3px;
  color:var(--gold);
 }
-.header-icons{display:flex;gap:18px;font-size:20px}
-.header-icons a{color:white;text-decoration:none}
+.header-icons{display:flex;gap:19px;font-size:19px}
+.header-icons a{text-decoration:none;color:#eee}
 main{max-width:1100px;margin:auto}
 .hero{
- min-height:390px;padding:35px 24px;
- display:flex;flex-direction:column;
+ min-height:400px;
+ padding:35px 24px;
+ display:flex;
+ flex-direction:column;
  justify-content:flex-end;
  background:
  radial-gradient(ellipse at 75% 30%,#783c48 0%,transparent 42%),
  linear-gradient(110deg,#100c12 5%,#321b2b 55%,#09080b 100%);
- position:relative;overflow:hidden;
+ position:relative;
+ overflow:hidden;
 }
 .hero:after{
  content:"♛";
- position:absolute;right:5%;top:5%;
- font-size:190px;color:#e3c17b;
+ position:absolute;
+ right:5%;
+ top:4%;
+ font-size:190px;
+ color:#e3c17b;
  opacity:.12;
 }
 .hero-content{position:relative;z-index:1;max-width:470px}
 .tag{
- color:var(--gold);font-size:11px;
- letter-spacing:2px;text-transform:uppercase;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ text-transform:uppercase;
 }
 .hero h1{
  font-family:Georgia,serif;
- font-size:clamp(38px,8vw,60px);
- line-height:1.02;margin:15px 0;
+ font-size:clamp(42px,9vw,65px);
+ line-height:1;
+ margin:14px 0;
  color:#f0d39a;
+ font-weight:normal;
 }
-.hero p{color:#d2c8ca;line-height:1.5}
-.primary{
- display:inline-block;
- padding:12px 20px;
- border-radius:30px;
- background:var(--gold);color:#17110a;
- text-decoration:none;font-size:13px;
- font-weight:bold;
-}
-.secondary{
- display:inline-block;padding:11px 18px;
- border:1px solid #8e754e;
- border-radius:30px;color:var(--gold);
- text-decoration:none;font-size:12px;
- margin-left:7px;
-}
-.section{padding:24px 18px 5px}
-.section-head{
- display:flex;align-items:center;
- justify-content:space-between;margin-bottom:15px;
-}
-h2{font-family:Georgia,serif;font-size:23px;margin:0}
-.see-all{color:var(--gold);font-size:12px;text-decoration:none}
-.categories{
- display:flex;gap:9px;overflow-x:auto;
- padding-bottom:8px;
-}
-.categories button{
- flex-shrink:0;border:1px solid #302832;
- border-radius:22px;background:#171319;
- color:#ddd;padding:10px 15px;
+.hero p{color:#d2c8ca;line-height:1.6;font-size:14px;max-width:350px}
+.primary,.secondary{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:40px;
+ padding:0 18px;
+ border-radius:25px;
+ text-decoration:none;
  font-size:12px;
+ letter-spacing:.3px;
+}
+.primary{background:var(--gold);color:#17110a;font-weight:bold}
+.secondary{border:1px solid #8e754e;color:var(--gold);margin-left:7px}
+.section{padding:27px 18px 5px}
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:16px;
+}
+h2{
+ font-family:Georgia,serif;
+ font-size:23px;
+ font-weight:normal;
+ margin:0;
+}
+.see-all{color:var(--gold);font-size:11px;text-decoration:none}
+.categories{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding-bottom:8px;
+ scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.categories button{
+ flex-shrink:0;
+ border:1px solid #302832;
+ border-radius:22px;
+ background:#171319;
+ color:#ddd;
+ padding:9px 15px;
+ font-size:11px;
 }
 .categories button.active{
- border-color:var(--gold);color:var(--gold);
+ border-color:var(--gold);
+ color:var(--gold);
  background:#292018;
 }
 .catalog{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:13px;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:19px 13px;
 }
-.card{min-width:0;text-decoration:none;color:white}
+.card{
+ min-width:0;
+ text-decoration:none;
+ color:white;
+}
 .poster{
- height:190px;border-radius:9px;
- display:flex;align-items:flex-end;
- padding:12px;overflow:hidden;
+ width:100%;
+ height:220px;
+ border-radius:9px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+ padding:13px 9px;
+ overflow:hidden;
  position:relative;
  background:linear-gradient(145deg,#66384b,#17101b 75%);
  border:1px solid #352632;
 }
 .poster:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(transparent 25%,#09080b 100%);
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 20%,rgba(9,8,11,.95) 100%);
 }
-.poster b {
-  position: relative;
-  z-index: 1;
-  font-family: Georgia, serif;
-  font-size: 14px;
-  line-height: 1.2;
-  color: #f0d39a;
-  text-align: center;
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  overflow-wrap: break-word;
+.poster b{
+ position:relative;
+ z-index:1;
+ display:block;
+ width:100%;
+ max-width:100%;
+ font-family:Georgia,serif;
+ font-size:clamp(12px,3.5vw,16px);
+ line-height:1.3;
+ color:#f0d39a;
+ text-align:center;
+ overflow-wrap:anywhere;
+ white-space:normal;
+ font-weight:normal;
 }
 .p2{background:linear-gradient(145deg,#a15a4c,#24131b)}
 .p3{background:linear-gradient(145deg,#28546b,#11141d)}
@@ -134,87 +182,183 @@ h2{font-family:Georgia,serif;font-size:23px;margin:0}
 .p5{background:linear-gradient(145deg,#63334d,#17101b)}
 .p6{background:linear-gradient(145deg,#354d72,#101522)}
 .info{padding:9px 2px}
-.info h3{font-size:13px;margin:0 0 5px}
-.info small{font-size:11px;color:var(--muted)}
-.vip-poster{overflow: hidden;
-box-sizing: border-box;
- height:165px;border-radius:9px;
- padding:10px;display:flex;
+.info h3{font-size:13px;margin:0 0 5px;font-weight:600}
+.info small{font-size:10px;color:var(--muted)}
+.vip-banner{
+ margin:27px 18px 8px;
+ padding:22px 18px;
+ border:1px solid #705438;
+ border-radius:12px;
+ background:linear-gradient(120deg,#38212e,#171019 75%);
+ position:relative;
+ overflow:hidden;
+}
+.vip-banner:after{
+ content:"♛";
+ position:absolute;
+ right:12px;
+ top:5px;
+ font-size:90px;
+ color:var(--gold);
+ opacity:.09;
+}
+.vip-banner .tag{position:relative;z-index:1}
+.vip-banner h2{
+ position:relative;
+ z-index:1;
+ color:#f0d39a;
+ margin:9px 0;
+}
+.vip-banner p{
+ position:relative;
+ z-index:1;
+ color:#c8bec0;
+ font-size:12px;
+ line-height:1.6;
+ max-width:340px;
+}
+.vip-banner a{
+ position:relative;
+ z-index:1;
+ display:inline-block;
+ color:#17110a;
+ background:var(--gold);
+ text-decoration:none;
+ padding:10px 17px;
+ border-radius:22px;
+ font-size:11px;
+ font-weight:bold;
+}
+.vip-poster{
+ height:165px;
+ border-radius:9px;
+ padding:12px 8px;
+ display:flex;
  align-items:flex-end;
+ justify-content:center;
  background:linear-gradient(145deg,#4b344d,#111019);
  border:1px solid #80613d;
  position:relative;
+ overflow:hidden;
 }
 .vip-poster:before{
- content:"VIP";position:absolute;top:9px;left:9px;
- background:var(--gold);color:#17110a;
- padding:4px 7px;border-radius:4px;
- font-size:10px;font-weight:bold;
+ content:"VIP";
+ position:absolute;
+ top:9px;
+ left:9px;
+ background:var(--gold);
+ color:#17110a;
+ padding:4px 7px;
+ border-radius:4px;
+ font-size:9px;
+ font-weight:bold;
 }
-.vip-poster b {
-  font-family: Georgia, serif;
-  color: #f1d49a;
-  font-size: 15px;
-  display: block;
-  text-align: center;
-  width: 100%;
-  padding: 0 8px;
-  box-sizing: border-box;
-  overflow-wrap: break-word;
-  position: absolute;
-  bottom: 18px;
-  left: 0;
+.vip-poster b{
+ position:relative;
+ display:block;
+ width:100%;
+ font-family:Georgia,serif;
+ font-size:14px;
+ line-height:1.3;
+ color:#f1d49a;
+ text-align:center;
+ overflow-wrap:anywhere;
+ font-weight:normal;
 }
-
 .wheel{
- margin:25px 16px;
- border:1px solid #77552f;
+ margin:27px 18px;
+ padding:23px 17px;
  border-radius:12px;
- padding:19px;
- display:flex;align-items:center;
- justify-content:space-between;gap:12px;
- background:linear-gradient(110deg,#25120f,#100c10);
+ border:1px solid #49372b;
+ background:linear-gradient(135deg,#211721,#100e13);
+ text-align:center;
 }
-.wheel-title{font-family:Georgia,serif;color:var(--gold);font-size:22px}
-.wheel p{color:#c6b9b0;font-size:12px;margin:6px 0}
-.wheel-icon{font-size:43px}
-.wheel a{
- color:var(--gold);border:1px solid #80613d;
- padding:9px 12px;border-radius:22px;
- text-decoration:none;font-size:11px;white-space:nowrap;
+.wheel h2{color:var(--gold);margin-bottom:8px}
+.wheel p{color:#b9afb2;font-size:12px;line-height:1.6}
+.wheel-circle{
+ width:165px;
+ height:165px;
+ border-radius:50%;
+ margin:20px auto;
+ border:5px solid #b18b4e;
+ background:conic-gradient(
+ #6c3447 0deg 60deg,
+ #b18b4e 60deg 120deg,
+ #30243c 120deg 180deg,
+ #8b5a40 180deg 240deg,
+ #352c48 240deg 300deg,
+ #6c3447 300deg 360deg
+ );
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 25px #b18b4e22;
 }
-.vip-banner{
- margin:25px 16px;padding:20px;
- border:1px solid #8b693b;border-radius:10px;
- background:linear-gradient(120deg,#301a29,#120e14);
+.wheel-center{
+ width:52px;
+ height:52px;
+ border-radius:50%;
+ background:#110e12;
+ border:2px solid var(--gold);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--gold);
+ font-size:24px;
 }
-.vip-banner h2{color:var(--gold)}
-.vip-banner p{color:#c7bfc1;font-size:13px;line-height:1.5}
+.wheel button{
+ border:0;
+ background:var(--gold);
+ color:#17110a;
+ border-radius:22px;
+ padding:11px 25px;
+ font-weight:bold;
+ font-size:12px;
+}
+.wheel button:disabled{opacity:.5}
+#prize{color:var(--gold);font-size:13px;min-height:20px;margin-top:12px}
 footer{
- text-align:center;padding:30px 15px;
- color:#766e75;font-size:11px;
  border-top:1px solid #282127;
+ margin-top:35px;
+ padding:25px 20px;
+ text-align:center;
+ color:#827a80;
+ font-size:10px;
+ line-height:1.8;
 }
+footer strong{color:var(--gold);letter-spacing:2px}
 .bottom-nav{
- position:fixed;bottom:0;left:0;right:0;
- height:68px;background:#100d12;
- border-top:1px solid #302630;
- display:flex;justify-content:space-around;
- align-items:center;z-index:20;
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:67px;
+ background:rgba(13,10,15,.97);
+ border-top:1px solid #302832;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:30;
+ backdrop-filter:blur(12px);
 }
 .bottom-nav a{
- text-decoration:none;color:#a49aa2;
- display:flex;flex-direction:column;
- align-items:center;gap:4px;font-size:10px;
+ text-decoration:none;
+ color:#aaa1a0;
+ font-size:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
 }
-.bottom-nav .active{color:var(--gold)}
-.bottom-nav span{font-size:19px}
+.bottom-nav a span{font-size:19px}
+.bottom-nav a.active{color:var(--gold)}
+.hidden{display:none!important}
 @media(min-width:650px){
  .hero{min-height:460px;padding:55px}
  .catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
- .poster{height:240px}
+ .poster{height:250px}
  .section{padding-left:30px;padding-right:30px}
- .wheel,.vip-banner{margin-left:30px;margin-right:30px}
+ .vip-banner,.wheel{margin-left:30px;margin-right:30px}
 }
 </style>
 </head>
@@ -224,9 +368,9 @@ footer{
 <header>
  <div class="logo">SCENA.</div>
  <div class="header-icons">
-  <a href="#categorii">⌕</a>
-  <a href="#vip">♛</a>
-  <a href="#profil">◉</a>
+  <a href="#categorii" aria-label="Categorii">⌕</a>
+  <a href="#vip" aria-label="VIP">♛</a>
+  <a href="#profil" aria-label="Profil">◉</a>
  </div>
 </header>
 
@@ -236,7 +380,7 @@ footer{
  <div class="hero-content">
   <div class="tag">♛ SCENA ORIGINAL • FANTASY</div>
   <h1>Regatul<br>Umbrelor</h1>
-  <p>Un secret. Un regat. O moștenitoare.</p>
+  <p>Un secret. Un regat. O moștenitoare. Descoperă povestea care poate schimba totul.</p>
   <a class="primary" href="regatul.html">▶ Vezi serialul</a>
   <a class="secondary" href="#categorii">Explorează</a>
  </div>
@@ -244,121 +388,198 @@ footer{
 
 <section class="section" id="categorii">
  <div class="section-head">
-  <h2>Categorii</h2>
+  <h2>Descoperă povești</h2>
  </div>
  <div class="categories">
-  <button class="active" onclick="filter('Toate',this)">Toate</button>
-  <button onclick="filter('Drama',this)">Dramă</button>
-  <button onclick="filter('Romantic',this)">Romantic</button>
-  <button onclick="filter('SF',this)">SF</button>
-  <button onclick="filter('Thriller',this)">Thriller</button>
-  <button onclick="filter('Fantasy',this)">Fantasy</button>
-  <button onclick="filter('Actiune',this)">Acțiune</button>
+  <button class="active" onclick="filterSeries('Toate',this)">Toate</button>
+  <button onclick="filterSeries('Drama',this)">Dramă</button>
+  <button onclick="filterSeries('Romantic',this)">Romantic</button>
+  <button onclick="filterSeries('SF',this)">SF</button>
+  <button onclick="filterSeries('Thriller',this)">Thriller</button>
+  <button onclick="filterSeries('Fantasy',this)">Fantasy</button>
+  <button onclick="filterSeries('Actiune',this)">Acțiune</button>
  </div>
 </section>
 
-<section class="section">
+<section class="section" id="seriale">
  <div class="section-head">
   <h2>Seriale recomandate</h2>
-  <a class="see-all" href="#categorii">Explorează →</a>
+  <a class="see-all" href="#seriale">Vezi toate →</a>
  </div>
 
  <div class="catalog" id="catalog">
+
   <a class="card" data-cat="Fantasy" href="regatul.html">
    <div class="poster"><b>REGATUL UMBRELOR</b></div>
-   <div class="info"><h3>Regatul Umbrelor</h3><small>Fantasy • SCENA Original</small></div>
+   <div class="info">
+    <h3>Regatul Umbrelor</h3>
+    <small>Fantasy • SCENA Original</small>
+   </div>
   </a>
 
   <a class="card" data-cat="Romantic" href="serial.html">
    <div class="poster p2"><b>JOCUL IUBIRII</b></div>
-   <div class="info"><h3>Jocul Iubirii</h3><small>Romantic • Serial</small></div>
+   <div class="info">
+    <h3>Jocul Iubirii</h3>
+    <small>Romantic • Serial</small>
+   </div>
   </a>
 
   <a class="card" data-cat="Drama" href="serial.html">
    <div class="poster p3"><b>TRĂDAREA</b></div>
-   <div class="info"><h3>Trădarea</h3><small>Dramă • Serial</small></div>
+   <div class="info">
+    <h3>Trădarea</h3>
+    <small>Dramă • Serial</small>
+   </div>
   </a>
 
   <a class="card" data-cat="Thriller" href="serial.html">
    <div class="poster p4"><b>ULTIMUL SECRET</b></div>
-   <div class="info"><h3>Ultimul Secret</h3><small>Thriller • Serial</small></div>
+   <div class="info">
+    <h3>Ultimul Secret</h3>
+    <small>Thriller • Serial</small>
+   </div>
   </a>
 
   <a class="card" data-cat="Romantic" href="serial.html">
    <div class="poster p5"><b>DINCOLO DE NOI</b></div>
-   <div class="info"><h3>Dincolo de Noi</h3><small>Romantic • Serial</small></div>
+   <div class="info">
+    <h3>Dincolo de Noi</h3>
+    <small>Romantic • Serial</small>
+   </div>
   </a>
 
   <a class="card" data-cat="SF" href="serial.html">
    <div class="poster p6"><b>LUMEA DE DINCOLO</b></div>
-   <div class="info"><h3>Lumea de Dincolo</h3><small>SF • Serial</small></div>
+   <div class="info">
+    <h3>Lumea de Dincolo</h3>
+    <small>SF • Serial</small>
+   </div>
+  </a>
+
+ </div>
+</section>
+
+<section class="vip-banner" id="vip">
+ <div class="tag">SCENA PREMIUM</div>
+ <h2>O lume fără limite.</h2>
+ <p>Descoperă povești exclusive, filme originale și experiențe speciale cu acces VIP.</p>
+ <a href="vip.html">Descoperă VIP</a>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <h2>Filme VIP</h2>
+  <a class="see-all" href="vip.html">Vezi toate →</a>
+ </div>
+
+ <div class="catalog">
+  <a class="card" href="vip.html">
+   <div class="vip-poster"><b>ULTIMA PROMISIUNE</b></div>
+   <div class="info">
+    <h3>Ultima Promisiune</h3>
+    <small>Film original • VIP</small>
+   </div>
+  </a>
+
+  <a class="card" href="vip.html">
+   <div class="vip-poster"><b>ÎNTOARCEREA</b></div>
+   <div class="info">
+    <h3>Întoarcerea</h3>
+    <small>Film original • VIP</small>
+   </div>
   </a>
  </div>
 </section>
 
-<section class="section" id="vip">
- <div class="section-head">
-  <h2>♛ Filme VIP</h2>
-  <span class="see-all">Exclusive</span>
+<section class="wheel" id="roata">
+ <h2>Roata Norocului</h2>
+ <p>Încearcă-ți norocul și descoperă surpriza SCENA. O rotire gratuită la intervalul stabilit de platformă.</p>
+
+ <div class="wheel-circle" id="wheelCircle">
+  <div class="wheel-center">♛</div>
  </div>
- <div class="catalog">
-  <div class="card">
-   <div class="vip-poster"><b>ULTIMUL REGAT</b></div>
-   <div class="info"><small>VIP Original • Film</small></div>
-  </div>
-  <div class="card">
-   <div class="vip-poster p3"><b>DINCOLO DE STELE</b></div>
-   <div class="info"><small>VIP Original • SF</small></div>
-  </div>
-  <div class="card">
-   <div class="vip-poster p2">
-  <b>JURĂMÂNTUL</b>
-   </div>
-   <div class="info"><small>VIP Original • Dramă</small></div>
-  </div>
- </div>
+
+ <button id="spinButton" onclick="spinWheel()">ÎNVÂRTE ROATA</button>
+ <div id="prize"></div>
+ <p>Premiile sunt demonstrative în această versiune.</p>
 </section>
 
-<div class="wheel" id="roata">
- <div>
-  <div class="wheel-title">🎡 Lucky Wheel</div>
-  <p>Încearcă-ți norocul!</p>
+<section class="section" id="profil">
+ <div class="section-head">
+  <h2>Contul meu</h2>
  </div>
- <a href="#roata">În curând →</a>
-</div>
-
-<div class="vip-banner">
- <h2>SCENA VIP</h2>
- <p>Descoperă producții exclusive și povești originale de 40–50 de minute.</p>
- <a class="primary" href="#vip">Descoperă VIP</a>
-</div>
+ <div style="background:#151116;border:1px solid #302832;border-radius:10px;padding:18px">
+  <p style="font-size:13px;color:#d4cbd0;margin-top:0">Bine ai venit în universul SCENA.</p>
+  <p style="font-size:11px;color:#aaa1a0">În curând: profil personal, monede, abonamente și istoricul episoadelor.</p>
+  <a class="secondary" style="margin-left:0" href="profil.html">Contul meu →</a>
+ </div>
+</section>
 
 </main>
 
 <footer>
- SCENA © 2026 • Povești fără limite
+ <strong>SCENA.</strong>
+ <p>Povești fără limite.</p>
+ <p>© 2026 SCENA Original. Toate drepturile rezervate.</p>
 </footer>
 
 <nav class="bottom-nav">
- <a class="active" href="#"><span>⌂</span>Acasă</a>
- <a href="#categorii"><span>▣</span>Seriale</a>
+ <a href="#" class="active"><span>⌂</span>Acasă</a>
+ <a href="#seriale"><span>▣</span>Seriale</a>
  <a href="#vip"><span>♛</span>VIP</a>
  <a href="#roata"><span>◉</span>Premii</a>
- <a href="#profil"><span>●</span>Profil</a>
+ <a href="#profil"><span>◯</span>Profil</a>
 </nav>
 
 <script>
-function filter(cat,btn){
- document.querySelectorAll('.categories button')
- .forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-
- document.querySelectorAll('#catalog .card')
- .forEach(item=>{
-  item.style.display=
-   cat==='Toate'||item.dataset.cat===cat
-   ?'block':'none';
+function filterSeries(category,button){
+ document.querySelectorAll('.categories button').forEach(function(item){
+  item.classList.remove('active');
  });
+ button.classList.add('active');
+
+ document.querySelectorAll('#catalog .card').forEach(function(card){
+  if(category==='Toate'||card.dataset.cat===category){
+   card.classList.remove('hidden');
+  }else{
+   card.classList.add('hidden');
+  }
+ });
+}
+
+let spinning=false;
+
+function spinWheel(){
+ const button=document.getElementById('spinButton');
+ const wheel=document.getElementById('wheelCircle');
+ const prize=document.getElementById('prize');
+
+ if(spinning)return;
+
+ spinning=true;
+ button.disabled=true;
+ prize.textContent='Roata se învârte...';
+
+ const prizes=[
+  'Ai câștigat 50 de monede!',
+  'Ai câștigat o zi VIP!',
+  'Mai încearcă o dată!',
+  'Ai câștigat 200 de monede!',
+  'Ai câștigat 7 zile VIP!',
+  'Astăzi nu ai câștigat. Încearcă din nou!'
+ ];
+
+ const rotation=1800+Math.floor(Math.random()*1800);
+ wheel.style.transition='transform 4s cubic-bezier(.15,.7,.15,1)';
+ wheel.style.transform='rotate('+rotation+'deg)';
+
+ setTimeout(function(){
+  prize.textContent=prizes[Math.floor(Math.random()*prizes.length)];
+  button.disabled=false;
+  button.textContent='ÎNVÂRTE DIN NOU';
+  spinning=false;
+ },4100);
 }
 </script>
 

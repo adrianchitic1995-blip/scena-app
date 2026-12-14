@@ -4,37 +4,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCENA - Player</title>
+<title>SCENA Player</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#09090d;color:white;font-family:Arial,sans-serif}
-header{height:60px;padding:18px 20px;font-size:23px;font-weight:bold;color:#e5b65c}
-.player{height:65vh;min-height:380px;background:linear-gradient(160deg,#39202d,#111116 65%);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
-.play{width:75px;height:75px;border-radius:50%;background:#e5b65c;color:#111;font-size:30px;border:0}
-.player h2{margin-top:20px}
-.player p{color:#bbb;line-height:1.5}
-.info{padding:20px}
-.info h2{margin:0 0 8px}
-.info p{color:#aaa;font-size:14px}
-button.action{width:100%;padding:15px;margin-top:12px;border:0;border-radius:8px;background:#e5b65c;color:#111;font-weight:bold;font-size:15px}
-.back{display:block;text-align:center;color:#e5b65c;margin:22px;text-decoration:none}
+header{padding:20px;font-size:25px;font-weight:bold;color:#d9b36b}
+.player{height:65vh;min-height:400px;background:linear-gradient(160deg,#39243e,#111019);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+.play{width:75px;height:75px;border-radius:50%;background:#d9b36b;color:#111;font-size:30px;border:0}
+.info{padding:22px}
+.info p{color:#bbb;line-height:1.6}
+.action{display:block;width:100%;padding:15px;margin-top:12px;background:#d9b36b;color:#111;border:0;border-radius:8px;font-weight:bold;font-size:15px}
+a{color:#d9b36b;text-decoration:none}
 </style>
 </head>
 <body>
 <header>SCENA</header>
 <div class="player">
 <div>
-<button class="play" onclick="alert('Episodul video va fi adăugat în curând!')">▶</button>
-<h2>Dincolo de Adevăr</h2>
-<p>EPISODUL 1 – ÎNCEPUTUL</p>
-<p>Primul episod va apărea în curând.</p>
+<button class="play" onclick="alert('Videoclipul acestui episod va fi adăugat în curând!')">▶</button>
+<h2 id="titlu">Moștenitoarea</h2>
+<p id="numar">EPISODUL 1</p>
+<p>Regatul Umbrelor</p>
 </div>
 </div>
 <div class="info">
-<h2>Episodul 1: Începutul</h2>
-<p>Un mesaj misterios schimbă totul. Povestea abia începe.</p>
-<button class="action" onclick="alert('Următorul episod va fi disponibil în curând!')">EPISODUL URMĂTOR →</button>
+<h2 id="descriere">Un secret vechi amenință tronul.</h2>
+<p>Urmărește povestea Regatului Umbrelor, exclusiv pe SCENA.</p>
+<button class="action" id="urmator" onclick="urmatorul()">EPISODUL URMĂTOR →</button>
+<p><a href="regatul.html">← Înapoi la episoade</a></p>
 </div>
-<a class="back" href="serial.html">← Înapoi la episoade</a>
+<script>
+const episoade=[
+{titlu:"Moștenitoarea",descriere:"Un secret vechi amenință tronul."},
+{titlu:"Jurământul",descriere:"O promisiune poate schimba destine."},
+{titlu:"Umbrele se trezesc",descriere:"Pericolul se apropie de regat."}
+];
+let ep=Math.max(1,Math.min(3,Number(new URLSearchParams(location.search).get("ep"))||1));
+function afiseaza(){
+document.getElementById("titlu").textContent=episoade[ep-1].titlu;
+document.getElementById("numar").textContent="EPISODUL "+ep;
+document.getElementById("descriere").textContent=episoade[ep-1].descriere;
+document.getElementById("urmator").textContent=ep===3?"ÎNAPOI LA EPISOADE":"EPISODUL URMĂTOR →";
+}
+function urmatorul(){
+if(ep<3){location.href="player.html?ep="+(ep+1);}
+else{location.href="regatul.html";}
+}
+afiseaza();
+</script>
 </body>
 </html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09080b">
+<title>Player | SCENA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09080b;color:#f7f1e9;font-family:Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid #ffffff15;color:#d8b36b;font: bold 25px Georgia,serif;letter-spacing:4px}
+main{max-width:900px;margin:auto;padding:20px}
+.screen{aspect-ratio:16/9;min-height:220px;background:radial-gradient(circle at center,#3c2a3d,#100d14 70%);border:1px solid #493747;border-radius:10px;display:grid;place-items:center;text-align:center;padding:20px}
+.play{width:64px;height:64px;border:0;border-radius:50%;background:#d8b36b;color:#17120c;font-size:25px}
+.screen small{display:block;color:#c5b8c2;margin-top:14px}
+h1{font:30px Georgia,serif;margin:22px 0 8px}p{color:#bdb3bb;line-height:1.6}
+a{color:#d8b36b;text-decoration:none}.next{display:inline-block;margin:12px 8px 0 0;padding:11px 15px;background:#d8b36b;color:#17120c;border-radius:6px;font-weight:bold;font-size:12px}
+</style>
+</head>
+<body>
+<header><a href="index.html">SCENA</a></header>
+<main>
+<div class="screen"><div><button class="play" aria-label="Redare demonstrativă" onclick="alert('Videoclipul acestui episod nu a fost încă încărcat.')">▶</button><small>VIDEO ÎN PREGĂTIRE</small></div></div>
+<h1 id="episodeTitle">Episod SCENA</h1>
+<p id="seriesTitle"></p>
+<p>Acesta este playerul demonstrativ. Nu există încă un fișier video pentru acest episod.</p>
+<a class="next" id="back" href="index.html">← ÎNAPOI LA SERIAL</a>
+<a class="next" id="next" href="#">EPISODUL URMĂTOR →</a>
+</main>
+<script>
+const data={
+"jocul-iubirii":["Jocul Iubirii",["Prima întâlnire","Reguli nescrise","Aproape de adevăr"]],
+"tradarea":["Trădarea",["Masca perfectă","Dovada","Ruptura"]],
+"ultimul-secret":["Ultimul Secret",["Mesajul","Urme","Martorul"]],
+"dincolo-de-noi":["Dincolo de Noi",["Revederea","Ce n-am spus","A doua șansă"]],
+"lumea-de-dincolo":["Lumea de Dincolo",["Semnalul","Poarta","Ecoul"]],
+"fara-scapare":["Fără Scăpare",["Ținta","Urmărirea","Capcana"]],
+"masca-adevarului":["Masca Adevărului",["Invitația","Sub aparențe","Demascarea"]]
+};
+const q=new URLSearchParams(location.search),id=q.get("id"),ep=Math.max(1,Math.min(3,Number(q.get("ep"))||1)),show=data[id];
+if(show){
+ document.title=show[0]+" · Episodul "+ep+" | SCENA";
+ document.getElementById("episodeTitle").textContent=show[1][ep-1];
+ document.getElementById("seriesTitle").textContent=show[0]+" · EPISODUL "+String(ep).padStart(2,"0");
+ document.getElementById("back").href="serial.html?id="+encodeURIComponent(id);
+ if(ep<3) document.getElementById("next").href="watch.html?id="+encodeURIComponent(id)+"&ep="+(ep+1);
+ else {document.getElementById("next").textContent="ÎNAPOI LA SERIAL";document.getElementById("next").href="serial.html?id="+encodeURIComponent(id);}
+}else{
+ document.getElementById("episodeTitle").textContent="Episod indisponibil";
+ document.getElementById("seriesTitle").textContent="Nu am găsit acest episod.";
+ document.getElementById("next").style.display="none";
+}
+</script>
+</body>
+</html>

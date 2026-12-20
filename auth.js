@@ -120,3 +120,45 @@ function scenaShareBox(el, opts) {
     setTimeout(() => { msg.textContent = ""; }, 2500);
   });
 }
+
+// Mută o singură dată premiile câștigate înainte de conectare (salvate în
+// browser) pe contul utilizatorului, ca să nu se piardă nimic.
+async function scenaMigrateWheel() {
+  try {
+    const user = await scenaUser();
+    if (!user) return false;
+    const flag = "scena-wheel-migrated-" + user.id;
+    if (localStorage.getItem(flag)) return false;
+    const raw = localStorage.getItem("scena-wheel");
+    if (!raw) { localStorage.setItem(flag, "1"); return false; }
+    const local = JSON.parse(raw);
+    const coins = local.coins || 0;
+    const freeEps = local.freeEpisodes || 0;
+    const spins = local.extraSpins || 0;
+    const vipActive = local.vipUntil && local.vipUntil > Date.now();
+    if (!coins && !freeEps && !spins && !vipActive) {
+      localStorage.setItem(flag, "1");
+      return false;
+    }
+    const profile = await scenaProfile();
+    if (!profile) return false;
+    const upd = {
+      coins: profile.coins + coins,
+      free_episodes: profile.free_episodes + freeEps,
+      extra_spins: profile.extra_spins + spins
+    };
+    if (vipActive) {
+      const base = profile.vip_until && new Date(profile.vip_until) > new Date()
+        ? new Date(profile.vip_until).getTime() : Date.now();
+      upd.vip_until = new Date(base + (local.vipUntil - Date.now())).toISOString();
+    }
+    const { error } = await scenaSupabase().from("profiles").update(upd).eq("id", user.id);
+    if (error) return false;
+    localStorage.setItem(flag, "1");
+    localStorage.setItem("scena-wheel", JSON.stringify({
+      coins: 0, vipUntil: 0, freeEpisodes: 0, extraSpins: 0,
+      lastSpin: local.lastSpin || null
+    }));
+    return true;
+  } catch (e) { return false; }
+}

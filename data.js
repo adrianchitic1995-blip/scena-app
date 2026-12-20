@@ -14,8 +14,8 @@ const SCENA_CATALOG = [
     meta: "Fantasy · Mister · Romantic",
     description: "O iubire interzisă. Un regat blestemat. Un secret care poate schimba destinele tuturor.",
     status: "Episodul 1 disponibil",
-    label: "SCENA ORIGINAL",
-    poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85",
+    label: "EPISODUL 1 GRATUIT",
+    poster: "images/regatul-poster.jpg",
     gradient: "linear-gradient(160deg,#39243e,#111019)",
     posterSub: "FANTASY • MISTER",
     episodes: [

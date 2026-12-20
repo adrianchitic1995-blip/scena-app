@@ -41,7 +41,7 @@ p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 <a id="next" href="#">EPISODUL URMĂTOR →</a>
 </div>
 </main>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const id = q.get("id");
@@ -81,6 +81,21 @@ if (show) {
     video.setAttribute("aria-label", show.title + ", episodul " + ep + ": " + episode[0]);
     placeholder.remove();
     stage.appendChild(video);
+    try {
+      const saved = JSON.parse(localStorage.getItem("scena-progress") || "null");
+      if (saved && saved.id === id && saved.ep === ep && saved.time > 5) {
+        video.addEventListener("loadedmetadata", function () {
+          if (saved.time < video.duration - 5) video.currentTime = saved.time;
+        }, { once: true });
+      }
+    } catch (e) {}
+    const saveProgress = function () {
+      try {
+        localStorage.setItem("scena-progress", JSON.stringify({ id: id, ep: ep, time: Math.floor(video.currentTime) }));
+      } catch (e) {}
+    };
+    video.addEventListener("timeupdate", saveProgress);
+    video.addEventListener("pause", saveProgress);
     video.addEventListener("ended", function () {
       if (ep < total) {
         location.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);

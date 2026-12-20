@@ -4,17 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09080b">
+<meta name="description" content="Serial SCENA — mini-seriale cinematografice românești.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Serial | SCENA</title>
 <style>
 :root{--bg:#09080b;--panel:#17131a;--gold:#d8b36b;--muted:#b7adb2;--line:#332a35}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#f7f1e9;font-family:Inter,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 header{height:64px;padding:0 5%;display:flex;align-items:center;border-bottom:1px solid #ffffff12}
-.brand{font: bold 26px Georgia,serif;letter-spacing:5px;color:var(--gold)}
+.brand{font:bold 26px Georgia,serif;letter-spacing:5px;color:var(--gold)}
 main{max-width:980px;margin:auto;padding:20px}
 .back{display:inline-block;color:var(--gold);font-size:13px;margin:12px 0 22px}
-.hero{min-height:290px;border:1px solid var(--line);border-radius:12px;padding:35px 28px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(90deg,#09080bf2,#09080b88),linear-gradient(145deg,#58364a,#17131d 65%,#302638)}
+.hero{min-height:290px;border:1px solid var(--line);border-radius:12px;padding:35px 28px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(90deg,#09080bf2,#09080b88),linear-gradient(145deg,#58364a,#17131d 65%,#302638);background-size:cover;background-position:center}
 .tag{font-size:10px;letter-spacing:2px;color:var(--gold)}
 h1{font:clamp(34px,7vw,54px)/1.02 Georgia,serif;margin:12px 0}
 p{color:#d0c8cc;line-height:1.65;max-width:650px}
@@ -27,6 +30,8 @@ h2{font:26px Georgia,serif;margin:32px 0 16px}
 .play{margin-left:auto;background:var(--gold);color:#17120c;border-radius:30px;padding:9px 13px;font-size:11px;font-weight:bold;white-space:nowrap}
 .note{font-size:11px;color:#928990;margin-top:22px}
 footer{text-align:center;color:#81777e;padding:30px 15px;font-size:11px}
+footer nav{display:flex;gap:16px;justify-content:center;margin-top:10px}
+footer a:hover{color:var(--gold)}
 @media(max-width:560px){main{padding:14px}.hero{min-height:270px;padding:25px 20px}.episode{gap:10px;padding:13px}.play{padding:8px 10px;font-size:10px}}
 </style>
 </head>
@@ -34,7 +39,7 @@ footer{text-align:center;color:#81777e;padding:30px 15px;font-size:11px}
 <header><a class="brand" href="index.html">SCENA</a></header>
 <main>
 <a class="back" href="index.html">← Înapoi la SCENA</a>
-<section class="hero">
+<section class="hero" id="hero">
 <div class="tag" id="tag">SCENA ORIGINAL</div>
 <h1 id="title">Serial SCENA</h1>
 <p id="description">Descoperă povestea.</p>
@@ -44,30 +49,30 @@ footer{text-align:center;color:#81777e;padding:30px 15px;font-size:11px}
 <div id="episodes"></div>
 <p class="note">Episoadele sunt momentan în pregătire. Playerul este demonstrativ; videoclipurile vor fi adăugate înainte de lansarea oficială.</p>
 </main>
-<footer>© 2026 SCENA · Povești fără limite</footer>
+<footer>© 2026 SCENA · Povești fără limite
+<nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="contact.html">Contact</a></nav>
+</footer>
+<script src="data.js"></script>
 <script>
-const catalog={
-"jocul-iubirii":{title:"Jocul Iubirii",genre:"ROMANTIC",meta:"Romantic · Dramă",description:"Două inimi, un joc periculos și o alegere care poate schimba totul.",episodes:[["Prima întâlnire","O întâlnire neașteptată dă peste cap planurile."],["Reguli nescrise","Atracția crește, dar apar primele secrete."],["Aproape de adevăr","O mărturisire schimbă regulile jocului."]]},
-"tradarea":{title:"Trădarea",genre:"DRAMĂ",meta:"Dramă · Suspans",description:"În spatele unei familii aparent perfecte se ascunde o trădare care amenință să distrugă totul.",episodes:[["Masca perfectă","O veste neașteptată tulbură liniștea familiei."],["Dovada","Un indiciu scoate la iveală o minciună."],["Ruptura","Adevărul începe să iasă la suprafață."]]},
-"ultimul-secret":{title:"Ultimul Secret",genre:"THRILLER",meta:"Thriller · Mister",description:"Un mesaj anonim deschide o anchetă în care nimeni nu pare nevinovat.",episodes:[["Mesajul","Un mesaj primit la miezul nopții schimbă totul."],["Urme","Fiecare răspuns deschide o nouă întrebare."],["Martorul","Cineva știe mai mult decât recunoaște."]]},
-"dincolo-de-noi":{title:"Dincolo de Noi",genre:"ROMANTIC",meta:"Romantic · Dramă",description:"O poveste despre a doua șansă, distanță și curajul de a iubi din nou.",episodes:[["Revederea","După ani de tăcere, drumurile lor se intersectează."],["Ce n-am spus","Trecutul revine cu întrebări dureroase."],["A doua șansă","O decizie poate apropia sau despărți două destine."]]},
-"lumea-de-dincolo":{title:"Lumea de Dincolo",genre:"SCI-FI",meta:"SF · Aventură",description:"O descoperire imposibilă deschide poarta către un univers necunoscut.",episodes:[["Semnalul","Un semnal misterios este detectat din spațiu."],["Poarta","Echipa descoperă o trecere spre altă lume."],["Ecoul","O prezență necunoscută le urmărește fiecare pas."]]},
-"fara-scapare":{title:"Fără Scăpare",genre:"ACȚIUNE",meta:"Acțiune · Thriller",description:"O cursă contra cronometru începe după ce un om obișnuit devine ținta unei conspirații.",episodes:[["Ținta","O zi obișnuită se transformă într-o fugă."],["Urmărirea","Niciun loc nu mai pare sigur."],["Capcana","Singura ieșire poate fi chiar o capcană."]]},
-"masca-adevarului":{title:"Masca Adevărului",genre:"DRAMĂ",meta:"Dramă · Mister",description:"Într-o lume a aparențelor, fiecare ascunde ceva. Dar cine va spune primul adevărul?",episodes:[["Invitația","O invitație misterioasă adună oameni cu trecut comun."],["Sub aparențe","O conversație dezvăluie o legătură neașteptată."],["Demascarea","O mască cade, iar consecințele sunt ireversibile."]]}
-};
-const id=new URLSearchParams(location.search).get("id");
-const show=catalog[id];
-if(!show){
- document.getElementById("title").textContent="Serial indisponibil";
- document.getElementById("description").textContent="Nu am găsit acest titlu. Revino la catalog.";
- document.getElementById("episodes").innerHTML='<a class="back" href="index.html">Înapoi la catalog</a>';
-}else{
- document.title=show.title+" | SCENA";
- document.getElementById("title").textContent=show.title;
- document.getElementById("tag").textContent="SCENA ORIGINAL • "+show.genre;
- document.getElementById("description").textContent=show.description;
- document.getElementById("meta").textContent=show.meta+" · 3 episoade în pregătire";
- document.getElementById("episodes").innerHTML=show.episodes.map((ep,i)=>`<a class="episode" href="watch.html?id=${encodeURIComponent(id)}&ep=${i+1}"><span class="num">${String(i+1).padStart(2,"0")}</span><span><strong>${ep[0]}</strong><p>${ep[1]}</p></span><span class="play">▶ VEZI</span></a>`).join("");
+const id = new URLSearchParams(location.search).get("id");
+const show = scenaFindShow(id);
+if (!show) {
+  document.getElementById("title").textContent = "Serial indisponibil";
+  document.getElementById("description").textContent = "Nu am găsit acest titlu. Revino la catalog.";
+  document.getElementById("episodes").innerHTML = '<a class="back" href="index.html">Înapoi la catalog</a>';
+} else {
+  document.title = show.title + " | SCENA";
+  document.getElementById("title").textContent = show.title;
+  document.getElementById("tag").textContent = "SCENA ORIGINAL • " + show.genreLabel;
+  document.getElementById("description").textContent = show.description;
+  document.getElementById("meta").textContent = show.meta + " · " + show.episodes.length + " episoade în pregătire";
+  if (show.poster) {
+    document.getElementById("hero").style.backgroundImage =
+      `linear-gradient(90deg,#09080bf2,#09080b88),url('${show.poster.replace("w=700", "w=1400")}')`;
+  }
+  document.getElementById("episodes").innerHTML = show.episodes.map((ep, i) =>
+    `<a class="episode" href="watch.html?id=${encodeURIComponent(id)}&ep=${i + 1}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${ep[0]}</strong><p>${ep[1]}</p></span><span class="play">▶ VEZI</span></a>`
+  ).join("");
 }
 </script>
 </body>

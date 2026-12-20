@@ -42,6 +42,12 @@ input:focus{border-color:#9a7541}
 .hidden{display:none}
 footer{border-top:1px solid var(--line);padding:22px 5.5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#81777d;font-size:10px}
 footer nav{display:flex;gap:16px}
+
+.fav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fav-item{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:2/3;background:#211a24;background-size:cover;background-position:center;display:block}
+.fav-item span{position:absolute;left:8px;right:8px;bottom:8px;font:13px Georgia,serif;color:#fff;text-shadow:0 2px 8px #000}
+.fav-btn{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid #d8b36b88;background:#120d11c9;color:#ff5d7a;font-size:15px;line-height:1;cursor:pointer}
+h2.lista{font:20px Georgia,serif;margin:26px 0 4px}
 </style>
 </head>
 <body>
@@ -93,6 +99,9 @@ footer nav{display:flex;gap:16px}
       <div><b id="vip">Inactiv</b><span>✦ VIP</span></div>
       <div><b id="spins">0</b><span>🎡 rotiri bonus</span></div>
     </div>
+    <h2 class="lista">♥ Lista mea</h2>
+    <p class="lead" id="listaEmpty">Nu ai încă seriale favorite. Apasă inima ♡ pe un serial din catalog și îl găsești aici.</p>
+    <div class="fav-grid" id="listaGrid"></div>
     <a class="btn" href="vip.html">VEZI PACHETELE VIP</a>
     <a class="btn secondary" href="index.html#roata">ROATA NOROCULUI</a>
     <button class="btn secondary" onclick="signOut()">DECONECTARE</button>
@@ -105,6 +114,7 @@ footer nav{display:flex;gap:16px}
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
+<script src="data.js?v=6"></script>
 <script>
 function togglePass() {
   const input = document.getElementById("password");
@@ -188,6 +198,21 @@ async function signOut() {
   await scenaSupabase().auth.signOut();
   render();
 }
+async function renderListaMea() {
+  const favs = await scenaFavoriteIds();
+  const grid = document.getElementById("listaGrid");
+  const empty = document.getElementById("listaEmpty");
+  if (!favs || !favs.length) { grid.innerHTML = ""; empty.style.display = "block"; return; }
+  const shows = SCENA_CATALOG.filter((show) => favs.includes(show.id));
+  empty.style.display = shows.length ? "none" : "block";
+  grid.innerHTML = shows.map((show) => {
+    const bg = show.poster ? `background-image:url('${show.poster}')` : `background:${show.gradient}`;
+    return `<a class="fav-item" style="${bg}" href="serial.html?id=${encodeURIComponent(show.id)}">
+      <button type="button" class="fav-btn" data-show="${show.id}" aria-label="Scoate ${show.title} din Lista mea">♥</button>
+      <span>${show.title}</span></a>`;
+  }).join("");
+  scenaInitHearts(renderListaMea);
+}
 async function render() {
   const user = await scenaUser();
   document.getElementById("authCard").classList.toggle("hidden", !!user);
@@ -216,6 +241,7 @@ async function render() {
         ? "Activ până la " + new Date(p.vip_until).toLocaleDateString("ro-RO")
         : "Inactiv";
   }
+  renderListaMea();
 }
 if (location.hash.includes("type=recovery")) {
   document.getElementById("authCard").classList.add("hidden");

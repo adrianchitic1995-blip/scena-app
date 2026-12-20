@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09080b">
 <meta name="description" content="Player SCENA — mini-seriale cinematografice românești.">
+<meta property="og:title" content="SCENA — Povești fără limite">
+<meta property="og:description" content="Mini-seriale cinematografice românești pe SCENA.">
+<meta property="og:type" content="video.episode">
+<meta property="og:image" content="https://adrianchitic1995-blip.github.io/scena-app/images/regatul-hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Player | SCENA</title>
 <style>
@@ -31,6 +35,15 @@ p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 .unlock .ghost{background:transparent;color:#d8b36b}
 #unlockMsg{min-height:16px;color:#f1d59b;font-size:12px}
 .nav a.ghost{background:transparent;color:#d8b36b;border:1px solid #d8b36b}
+
+.fav-btn{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #d8b36b88;background:#120d11c9;color:#f1d59b;font-size:17px;line-height:1;cursor:pointer}
+.fav-btn.fav-on{color:#ff5d7a;border-color:#ff5d7a}
+.share-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.share-label{font-size:9px;letter-spacing:2px;color:#a9a0a5}
+.share-btn{border:1px solid #74543b;background:#171116;color:#f1d59b;padding:8px 13px;border-radius:20px;font-size:11px;cursor:pointer;text-decoration:none}
+.share-btn:hover{border-color:#d8b36b}
+#listaMea{display:none}
+#listaMea.show{display:block}
 </style>
 </head>
 <body>
@@ -47,6 +60,7 @@ p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 <a class="ghost" id="prev" href="#">← EPISODUL ANTERIOR</a>
 <a id="next" href="#">EPISODUL URMĂTOR →</a>
 </div>
+<div class="share-box" id="shareBox"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
@@ -66,6 +80,18 @@ if (show) {
   document.getElementById("seriesTitle").textContent = show.title + " · EPISODUL " + String(ep).padStart(2, "0");
   document.getElementById("episodeDesc").textContent = episode[1];
   document.getElementById("back").href = "serial.html?id=" + encodeURIComponent(id);
+  scenaShareBox(document.getElementById("shareBox"), {
+    title: show.title + " · Episodul " + ep + " | SCENA",
+    text: "Uită-te la „" + show.title + "”, episodul " + ep + " („" + episode[0] + "”), pe SCENA:",
+    url: location.origin + location.pathname + "?id=" + encodeURIComponent(id) + "&ep=" + ep
+  });
+  const setOgW = (prop, val) => {
+    const m = document.querySelector('meta[property="' + prop + '"]');
+    if (m) m.setAttribute("content", val);
+  };
+  setOgW("og:title", show.title + " · Episodul " + ep + " | SCENA");
+  setOgW("og:description", episode[1] || show.description);
+  if (show.poster) setOgW("og:image", new URL(show.poster, location.href).href);
   const prev = document.getElementById("prev");
   if (ep > 1) {
     prev.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep - 1);

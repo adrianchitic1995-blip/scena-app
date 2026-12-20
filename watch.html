@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09080b">
-<meta name="description" content="Player SCENA — mini-seriale cinematografice românești, în format vertical.">
+<meta name="description" content="Player SCENA — mini-seriale cinematografice românești.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Player | SCENA</title>
 <style>
@@ -23,6 +23,13 @@ h1{font:28px Georgia,serif;margin:20px 0 6px}
 p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .nav a{padding:11px 15px;background:#d8b36b;color:#17120c;border-radius:6px;font-weight:bold;font-size:12px;text-decoration:none}
+.unlock{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 22px;text-align:center;background:radial-gradient(circle at center,#3c2a3d,#100d14 75%)}
+.unlock h2{font:22px Georgia,serif;margin:0 0 2px;color:#f1d59b}
+.unlock p{font-size:12px;margin:0 0 6px}
+.unlock button,.unlock a{display:block;width:100%;padding:13px;border-radius:6px;border:1px solid #9a7541;background:linear-gradient(120deg,#8a653d,#5b3b26);color:#fff3d6;font-size:11px;letter-spacing:1.5px;cursor:pointer;text-decoration:none}
+.unlock button:disabled{opacity:.45;cursor:default}
+.unlock .ghost{background:transparent;color:#d8b36b}
+#unlockMsg{min-height:16px;color:#f1d59b;font-size:12px}
 .nav a.ghost{background:transparent;color:#d8b36b;border:1px solid #d8b36b}
 </style>
 </head>
@@ -41,6 +48,8 @@ p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 <a id="next" href="#">EPISODUL URMĂTOR →</a>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
 <script src="data.js?v=5"></script>
 <script>
 const q = new URLSearchParams(location.search);
@@ -71,7 +80,7 @@ if (show) {
     next.href = "serial.html?id=" + encodeURIComponent(id);
   }
   const videoSrc = episode[2];
-  if (videoSrc) {
+  function startVideo() {
     const video = document.createElement("video");
     video.src = videoSrc;
     video.controls = true;
@@ -79,7 +88,7 @@ if (show) {
     video.preload = "metadata";
     if (episode[3]) video.poster = episode[3];
     video.setAttribute("aria-label", show.title + ", episodul " + ep + ": " + episode[0]);
-    placeholder.remove();
+    stage.innerHTML = "";
     stage.appendChild(video);
     try {
       const saved = JSON.parse(localStorage.getItem("scena-progress") || "null");
@@ -101,6 +110,85 @@ if (show) {
         location.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);
       }
     });
+  }
+  function unlockMsg(t) {
+    const el = document.getElementById("unlockMsg");
+    if (el) el.textContent = t;
+  }
+  async function doUnlock(kind, btn) {
+    btn.disabled = true;
+    unlockMsg("Se deblochează...");
+    try {
+      const user = await scenaUser();
+      const profile = await scenaProfile();
+      if (!user || !profile) { unlockMsg("Conectează-te mai întâi."); btn.disabled = false; return; }
+      const sb = scenaSupabase();
+      const upd = {};
+      if (kind === "coins") {
+        if (profile.coins < 30) { unlockMsg("Nu ai destui coins (ai " + profile.coins + "). Câștigă la roată sau ia un pachet."); btn.disabled = false; return; }
+        upd.coins = profile.coins - 30;
+      } else {
+        if (profile.free_episodes < 1) { unlockMsg("Nu ai episoade gratuite pe cont. Câștigă unul la roata norocului."); btn.disabled = false; return; }
+        upd.free_episodes = profile.free_episodes - 1;
+      }
+      const ins = await sb.from("unlocks").insert({ user_id: user.id, show_id: id, episode: ep });
+      if (ins.error && ins.error.code !== "23505") throw ins.error;
+      if (!ins.error) {
+        const res = await sb.from("profiles").update(upd).eq("id", user.id);
+        if (res.error) throw res.error;
+      }
+      unlockMsg("Episod deblocat. Vizionare plăcută!");
+      startVideo();
+    } catch (e) {
+      unlockMsg("Nu am putut debloca episodul. Încearcă din nou.");
+      btn.disabled = false;
+    }
+  }
+  function showUnlockPanel(user, profile) {
+    const panel = document.createElement("div");
+    panel.className = "unlock";
+    if (!user) {
+      panel.innerHTML = "<h2>Episod blocat</h2>" +
+        "<p>Primele 5 episoade sunt gratuite. De la episodul 6, deblochezi cu VIP, 30 de coins sau un episod gratuit de la roată.</p>" +
+        '<a href="cont.html">CONECTEAZĂ-TE / FĂ-ȚI CONT</a>' +
+        '<a class="ghost" href="vip.html">VEZI PACHETELE VIP</a>' +
+        '<div id="unlockMsg"></div>';
+    } else {
+      panel.innerHTML = "<h2>Episod blocat</h2>" +
+        "<p>Ai " + profile.coins + " coins și " + profile.free_episodes + " episoade gratuite pe cont.</p>" +
+        '<button id="unlockCoins">DEBLOCHEAZĂ CU 30 COINS</button>' +
+        '<button id="unlockFree">FOLOSEȘTE UN EPISOD GRATUIT</button>' +
+        '<a class="ghost" href="vip.html">DEVINO VIP — TOATE EPISOADELE</a>' +
+        '<button class="ghost" disabled>DEBLOCARE CU RECLAMĂ — ÎN CURÂND</button>' +
+        '<div id="unlockMsg"></div>';
+    }
+    stage.innerHTML = "";
+    stage.appendChild(panel);
+    const bc = document.getElementById("unlockCoins");
+    if (bc) bc.addEventListener("click", function () { doUnlock("coins", bc); });
+    const bf = document.getElementById("unlockFree");
+    if (bf) bf.addEventListener("click", function () { doUnlock("free", bf); });
+  }
+  async function checkAccess() {
+    document.getElementById("placeholderText").textContent = "SE VERIFICĂ ACCESUL...";
+    try {
+      const user = await scenaUser();
+      if (!user) { showUnlockPanel(null, null); return; }
+      const profile = await scenaProfile();
+      if (profile && profile.vip_until && new Date(profile.vip_until) > new Date()) { startVideo(); return; }
+      const sb = scenaSupabase();
+      const { data } = await sb.from("unlocks").select("episode")
+        .eq("user_id", user.id).eq("show_id", id).eq("episode", ep).maybeSingle();
+      if (data) { startVideo(); return; }
+      showUnlockPanel(user, profile || { coins: 0, free_episodes: 0 });
+    } catch (e) {
+      showUnlockPanel(null, null);
+    }
+  }
+  if (videoSrc && ep <= 5) {
+    startVideo();
+  } else if (videoSrc) {
+    checkAccess();
   } else {
     document.getElementById("playBtn").addEventListener("click", function () {
       alert("Videoclipul acestui episod nu a fost încă încărcat.");

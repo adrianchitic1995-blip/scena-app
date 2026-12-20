@@ -13,7 +13,7 @@ const CORE = [
   "reguli-roata.html",
   "contact.html",
   "data.js?v=6",
-  "auth.js?v=3",
+  "auth.js?v=4",
   "manifest.webmanifest",
   "favicon.svg",
   "icons/icon-192.png",

@@ -52,7 +52,7 @@ footer a:hover{color:var(--gold)}
 <footer>© 2026 SCENA · Povești fără limite
 <nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="contact.html">Contact</a></nav>
 </footer>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
 const show = scenaFindShow(id);
@@ -65,13 +65,13 @@ if (!show) {
   document.getElementById("title").textContent = show.title;
   document.getElementById("tag").textContent = "SCENA ORIGINAL • " + show.genreLabel;
   document.getElementById("description").textContent = show.description;
-  document.getElementById("meta").textContent = show.meta + " · " + show.episodes.length + " episoade în pregătire";
+  document.getElementById("meta").textContent = show.meta + " · " + show.episodes.length + " episoade · " + show.episodes.filter(ep => ep[2]).length + " disponibile";
   if (show.poster) {
     document.getElementById("hero").style.backgroundImage =
       `linear-gradient(90deg,#09080bf2,#09080b88),url('${show.poster.replace("w=700", "w=1400")}')`;
   }
   document.getElementById("episodes").innerHTML = show.episodes.map((ep, i) =>
-    `<a class="episode" href="watch.html?id=${encodeURIComponent(id)}&ep=${i + 1}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${ep[0]}</strong><p>${ep[1]}</p></span><span class="play">▶ VEZI</span></a>`
+    `<a class="episode" href="watch.html?id=${encodeURIComponent(id)}&ep=${i + 1}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${ep[0]}</strong><p>${ep[1]}</p></span><span class="play">${ep[2] ? "▶ VEZI" : "ÎN CURÂND"}</span></a>`
   ).join("");
 }
 </script>

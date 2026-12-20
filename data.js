@@ -13,7 +13,7 @@ const SCENA_CATALOG = [
     genreLabel: "FANTASY",
     meta: "Fantasy · Mister · Romantic",
     description: "O iubire interzisă. Un regat blestemat. Un secret care poate schimba destinele tuturor.",
-    status: "2 episoade disponibile",
+    status: "Sezonul 1 · 24 de episoade · 2 disponibile",
     label: "EPISOADE GRATUITE",
     poster: "images/regatul-poster.jpg",
     gradient: "linear-gradient(160deg,#39243e,#111019)",
@@ -21,7 +21,28 @@ const SCENA_CATALOG = [
     episodes: [
       ["Moștenitoarea", "Un secret vechi amenință tronul.", "videos/regatul-umbrelor-ep1.mp4", "videos/regatul-umbrelor-ep1.jpg"],
       ["Jurământul", "O promisiune poate schimba destine.", "videos/regatul-umbrelor-ep2.mp4", "videos/regatul-umbrelor-ep2.jpg"],
-      ["Umbrele se trezesc", "Pericolul se apropie de regat."]
+      ["Umbrele se trezesc", "Pericolul se apropie de regat."],
+      ["Scrisoarea", "Elira îl confruntă pe Kael cu ultimele cuvinte ale regelui."],
+      ["Consiliul", "Vespera forțează votul pentru regență. Elira câștigă timp."],
+      ["Martorul", "Un servitor bătrân știe cine a adus cupa în noaptea morții regelui."],
+      ["Capcana", "Martorul dispare înainte să vorbească."],
+      ["Alianța", "Elira și Kael fac un pact secret. Darian începe să se îndoiască."],
+      ["Balul", "La balul regal, un atentat public o vizează pe Elira."],
+      ["Masca", "Asasinul purta masca unui nobil. Cineva din interior îl ajută."],
+      ["Secretul lui Kael", "Iese la iveală legătura lui Kael cu Coroana Ruptă."],
+      ["Exilul", "Kael e alungat din gardă. Elira rămâne singură."],
+      ["Fratele", "Darian află adevărul despre otravă și își înfruntă mama."],
+      ["Coroana de fier", "Vespera se autoproclamă regină."],
+      ["Temnița", "Elira e închisă. Pendantul ei dezvăluie o cale secretă."],
+      ["Evadarea", "Kael se întoarce în secret și o eliberează."],
+      ["Armata umbrelor", "Coroana Ruptă își arată forța. Regatul se împarte în două."],
+      ["Adevărul Coroanei Rupte", "Cine conduce cu adevărat conspirația."],
+      ["Sacrificiul", "Un personaj iubit plătește prețul războiului."],
+      ["Ultima scrisoare", "Restul mesajului regelui schimbă tot ce știa Elira."],
+      ["Asediul", "Bătălia pentru castel începe."],
+      ["Duelul", "Elira față în față cu conducătorul Coroanei Rupte."],
+      ["Căderea Vesperei", "Regina își primește soarta. Darian alege partea."],
+      ["Încoronarea", "Elira urcă pe tron. O umbră nouă anunță sezonul 2."]
     ]
   },
   {

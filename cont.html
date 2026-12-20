@@ -64,7 +64,19 @@ footer nav{display:flex;gap:16px}
     </div>
     <button class="btn" onclick="signIn()">CONECTARE</button>
     <button class="btn secondary" onclick="signUp()">ÎMI FAC CONT GRATUIT</button>
+    <button class="btn secondary" onclick="forgotPass()">AM UITAT PAROLA</button>
     <div id="msg" aria-live="polite"></div>
+  </div>
+
+  <div class="card hidden" id="resetCard">
+    <p class="lead">Setează o parolă nouă pentru contul tău.</p>
+    <label for="newPassword">PAROLĂ NOUĂ</label>
+    <div class="passwrap">
+      <input id="newPassword" type="password" autocomplete="new-password" placeholder="Minimum 6 caractere">
+      <button type="button" class="eye" aria-label="Arată parola" onclick="toggleNewPass(this)">👁</button>
+    </div>
+    <button class="btn" onclick="setNewPass()">SALVEAZĂ PAROLA NOUĂ</button>
+    <div id="msgReset" aria-live="polite"></div>
   </div>
 
   <div class="card hidden" id="profileCard">
@@ -118,6 +130,34 @@ async function signIn() {
   if (error) return msg("Conectare eșuată: " + error.message);
   render();
 }
+async function forgotPass() {
+  const email = document.getElementById("email").value.trim();
+  if (!email) return msg("Scrie-ți mai întâi e-mailul, apoi apasă „Am uitat parola”.");
+  msg("Trimitem linkul de resetare...");
+  const { error } = await scenaSupabase().auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin + location.pathname
+  });
+  if (error) return msg("Nu am putut trimite e-mailul: " + error.message);
+  msg("Ți-am trimis un link de resetare pe " + email + ". Verifică inboxul (și folderul Spam).");
+}
+function toggleNewPass(btn) {
+  const input = document.getElementById("newPassword");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  btn.textContent = show ? "🙈" : "👁";
+}
+async function setNewPass() {
+  const pw = document.getElementById("newPassword").value;
+  const m = document.getElementById("msgReset");
+  if (pw.length < 6) { m.textContent = "Parola trebuie să aibă minimum 6 caractere."; return; }
+  m.textContent = "Se salvează...";
+  const { error } = await scenaSupabase().auth.updateUser({ password: pw });
+  if (error) { m.textContent = "Nu am putut schimba parola: " + error.message; return; }
+  m.textContent = "Parola a fost schimbată! Te-am conectat automat.";
+  document.getElementById("resetCard").classList.add("hidden");
+  history.replaceState(null, "", location.pathname);
+  render();
+}
 async function signOut() {
   await scenaSupabase().auth.signOut();
   render();
@@ -144,7 +184,14 @@ async function render() {
         : "Inactiv";
   }
 }
-render();
+if (location.hash.includes("type=recovery")) {
+  document.getElementById("authCard").classList.add("hidden");
+  document.getElementById("resetCard").classList.remove("hidden");
+  document.getElementById("title").textContent = "Resetare parolă";
+  document.getElementById("lead").textContent = "Ai ajuns aici din linkul de pe e-mail. Alege o parolă nouă.";
+} else {
+  render();
+}
 </script>
 <script>
 if ("serviceWorker" in navigator) {

@@ -226,7 +226,7 @@ async function render() {
   document.getElementById("title").textContent = "Contul meu";
   document.getElementById("lead").textContent = "Soldul și premiile tale, salvate pe cont.";
   document.getElementById("who").textContent = p && p.username
-      ? "Salut, " + p.username + "! (" + user.email + ")"
+      ? "Salut, " + p.username + "!"
       : "Conectat ca " + user.email + ". Alege-ți un nume de utilizator mai jos.";
   if (p && p.username) {
     document.getElementById("username").value = p.username;

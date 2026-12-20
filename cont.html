@@ -81,9 +81,12 @@ footer nav{display:flex;gap:16px}
 
   <div class="card hidden" id="profileCard">
     <p class="lead" id="who"></p>
-    <label for="username">NUME DE UTILIZATOR</label>
-    <input id="username" type="text" maxlength="24" placeholder="Cum vrei să ți se spună pe SCENA">
-    <button class="btn secondary" onclick="saveUsername()">SALVEAZĂ NUMELE</button>
+    <div id="usernameBox">
+      <label for="username">NUME DE UTILIZATOR</label>
+      <input id="username" type="text" maxlength="24" placeholder="Cum vrei să ți se spună pe SCENA">
+      <button class="btn secondary" onclick="saveUsername()">SALVEAZĂ NUMELE</button>
+    </div>
+    <button class="btn secondary hidden" id="changeNameBtn" onclick="showUsernameBox()">SCHIMBĂ NUMELE</button>
     <div class="balance">
       <div><b id="coins">0</b><span>🪙 coins</span></div>
       <div><b id="freeEps">0</b><span>🎟 episoade gratuite</span></div>
@@ -161,6 +164,10 @@ async function setNewPass() {
   history.replaceState(null, "", location.pathname);
   render();
 }
+function showUsernameBox() {
+  document.getElementById("usernameBox").classList.remove("hidden");
+  document.getElementById("changeNameBtn").classList.add("hidden");
+}
 async function saveUsername() {
   const name = document.getElementById("username").value.trim();
   const m = document.getElementById("msg2");
@@ -195,7 +202,11 @@ async function render() {
   document.getElementById("who").textContent = p && p.username
       ? "Salut, " + p.username + "! (" + user.email + ")"
       : "Conectat ca " + user.email + ". Alege-ți un nume de utilizator mai jos.";
-  if (p && p.username) document.getElementById("username").value = p.username;
+  if (p && p.username) {
+    document.getElementById("username").value = p.username;
+    document.getElementById("usernameBox").classList.add("hidden");
+    document.getElementById("changeNameBtn").classList.remove("hidden");
+  }
   if (p) {
     document.getElementById("coins").textContent = p.coins;
     document.getElementById("freeEps").textContent = p.free_episodes;

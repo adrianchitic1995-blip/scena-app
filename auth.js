@@ -29,6 +29,8 @@ async function scenaUpdateHeader() {
   const el = document.getElementById("accountLink");
   if (!el) return;
   const user = await scenaUser();
-  el.textContent = user ? "CONTUL MEU" : "CONECTARE";
+  if (!user) { el.textContent = "CONECTARE"; return; }
+  const profile = await scenaProfile();
+  el.textContent = profile && profile.username ? profile.username.toUpperCase() : "CONTUL MEU";
 }
 document.addEventListener("DOMContentLoaded", scenaUpdateHeader);

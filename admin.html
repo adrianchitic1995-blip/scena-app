@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENA — Panou admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0a10">
+<style>
+:root{--bg:#0d0a10;--panel:#17121a;--line:#33252b;--gold:#d8b36b;--gold2:#e8c98c;--muted:#a99aa0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5efe8;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 5.5%;border-bottom:1px solid var(--line)}
+.brand{font:26px Georgia,serif;letter-spacing:3px;color:var(--gold2)}
+.brand small{display:block;font:8px Arial;letter-spacing:3px;color:var(--muted);margin-top:2px}
+.back{font-size:11px;letter-spacing:1.5px;color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:40px 20px 70px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+h1{font:36px/1.1 Georgia,serif;margin:10px 0 8px}
+.lead{color:#c7b9b6;font-size:13px;line-height:1.7}
+.card{background:linear-gradient(160deg,#1d1520,#120e14);border:1px solid var(--line);border-radius:8px;padding:26px 22px;margin-top:24px}
+.hidden{display:none}
+#msg{min-height:20px;color:var(--gold2);font-size:13px;margin-top:16px;line-height:1.6}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0 14px}
+input[type=search]{flex:1;min-width:220px;background:#100d12;border:1px solid var(--line);color:#fff;padding:12px 14px;border-radius:4px;font-size:14px;outline:none}
+input[type=search]:focus{border-color:#9a7541}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:var(--panel)}
+.stats b{display:block;font:22px Georgia,serif;color:var(--gold2)}
+.stats span{font-size:11px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+th{text-align:left;font-size:10px;letter-spacing:1.5px;color:var(--muted);padding:14px;border-bottom:1px solid var(--line)}
+td{padding:14px;border-bottom:1px solid #241b22;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.email{font-weight:bold}
+.admin-badge{display:inline-block;margin-left:8px;border:1px solid #9a7541;color:var(--gold2);font-size:9px;letter-spacing:1px;padding:2px 6px;border-radius:20px}
+.vip-on{color:#9fe6a8}.vip-off{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:linear-gradient(120deg,#8a653d,#5b3b26);border:1px solid #9a7541;color:#fff3d6;padding:9px 12px;border-radius:4px;font-size:10px;letter-spacing:1.2px;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--gold2)}
+.btn:disabled{opacity:.5;cursor:wait}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 5.5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#81777d;font-size:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">SCENA<small>POVEȘTI FĂRĂ LIMITE</small></a>
+  <a class="back" href="index.html">← ÎNAPOI LA SERIALE</a>
+</header>
+<main>
+  <div class="eyebrow">ADMINISTRARE</div>
+  <h1>Panou admin</h1>
+  <p class="lead" id="lead">Se verifică accesul…</p>
+
+  <div class="card hidden" id="deniedCard">
+    <p class="lead" id="deniedText"></p>
+    <a class="btn" href="cont.html" style="display:inline-block;margin-top:8px">MERGI LA CONTUL MEU</a>
+  </div>
+
+  <div class="hidden" id="adminArea">
+    <div class="stats">
+      <div><b id="statUsers">0</b><span>utilizatori</span></div>
+      <div><b id="statVip">0</b><span>VIP activ</span></div>
+      <div><b id="statCoins">0</b><span>coins în solduri</span></div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Caută după e-mail…" aria-label="Caută utilizator după e-mail">
+      <button class="btn secondary" onclick="loadUsers()">REÎNCARCĂ</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>UTILIZATOR</th><th>COINS</th><th>VIP</th><th>EPISOADE GRATUITE</th><th>ROTIRI BONUS</th><th>CREAT LA</th><th>ACȚIUNI</th>
+        </tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+      <div class="empty hidden" id="emptyState">Niciun utilizator găsit.</div>
+    </div>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+</main>
+<footer><span>© 2026 SCENA · Povești fără limite.</span><span>Panou intern</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+<script>
+let allUsers = [];
+const msg = (t) => { document.getElementById("msg").textContent = t; };
+const fmtDate = (v) => v ? new Date(v).toLocaleDateString("ro-RO") : "—";
+const vipActive = (u) => u.vip_until && new Date(u.vip_until) > new Date();
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+async function init() {
+  const user = await scenaUser();
+  if (!user) return deny("Trebuie să fii conectat cu contul de administrator ca să vezi panoul.");
+  const profile = await scenaProfile();
+  if (!profile || !profile.is_admin) {
+    return deny("Contul " + user.email + " nu are drepturi de administrator. Dacă e contul tău, cere activarea dreptului de admin, apoi reîncarcă pagina.");
+  }
+  document.getElementById("lead").textContent = "Conectat ca " + user.email + " (administrator).";
+  document.getElementById("adminArea").classList.remove("hidden");
+  await loadUsers();
+}
+
+function deny(text) {
+  document.getElementById("lead").textContent = "Acces restricționat.";
+  document.getElementById("deniedText").textContent = text;
+  document.getElementById("deniedCard").classList.remove("hidden");
+}
+
+async function loadUsers() {
+  msg("Se încarcă utilizatorii…");
+  const { data, error } = await scenaSupabase()
+    .from("profiles")
+    .select("id,email,coins,vip_until,free_episodes,extra_spins,is_admin,created_at")
+    .order("created_at", { ascending: false });
+  if (error) return msg("Nu am putut încărca utilizatorii: " + error.message);
+  allUsers = data || [];
+  msg("");
+  renderUsers();
+}
+
+function renderUsers() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const rows = allUsers.filter((u) => !q || (u.email || "").toLowerCase().includes(q));
+  document.getElementById("statUsers").textContent = allUsers.length;
+  document.getElementById("statVip").textContent = allUsers.filter(vipActive).length;
+  document.getElementById("statCoins").textContent =
+    allUsers.reduce((sum, u) => sum + (u.coins || 0), 0);
+  document.getElementById("emptyState").classList.toggle("hidden", rows.length > 0);
+  document.getElementById("usersBody").innerHTML = rows.map((u) => `
+    <tr>
+      <td><span class="email">${esc(u.email || "—")}</span>${u.is_admin ? '<span class="admin-badge">ADMIN</span>' : ""}</td>
+      <td>${u.coins || 0}</td>
+      <td class="${vipActive(u) ? "vip-on" : "vip-off"}">${vipActive(u) ? "Activ până la " + fmtDate(u.vip_until) : "Inactiv"}</td>
+      <td>${u.free_episodes || 0}</td>
+      <td>${u.extra_spins || 0}</td>
+      <td>${fmtDate(u.created_at)}</td>
+      <td><div class="actions">
+        <button class="btn" onclick="addCoins('${u.id}')">+ COINS</button>
+        <button class="btn secondary" onclick="grantVip('${u.id}')">VIP 30 ZILE</button>
+        <button class="btn secondary" onclick="addFreeEpisode('${u.id}')">+ EPISOD GRATUIT</button>
+      </div></td>
+    </tr>`).join("");
+}
+
+function findUser(id) { return allUsers.find((u) => u.id === id); }
+
+async function updateUser(id, fields, successText) {
+  const { error } = await scenaSupabase().from("profiles").update(fields).eq("id", id);
+  if (error) return msg("Acțiunea a eșuat: " + error.message);
+  msg(successText);
+  await loadUsers();
+}
+
+async function addCoins(id) {
+  const u = findUser(id); if (!u) return;
+  const raw = prompt("Câți coins adaugi pentru " + (u.email || "utilizator") + "?", "100");
+  if (raw === null) return;
+  const amount = parseInt(raw, 10);
+  if (!Number.isFinite(amount) || amount === 0) return msg("Introdu un număr valid de coins.");
+  await updateUser(id, { coins: Math.max(0, (u.coins || 0) + amount) },
+    "Am adăugat " + amount + " coins pentru " + (u.email || "utilizator") + ".");
+}
+
+async function grantVip(id) {
+  const u = findUser(id); if (!u) return;
+  if (!confirm("Acordăm VIP 30 de zile pentru " + (u.email || "utilizator") + "?")) return;
+  const base = vipActive(u) ? new Date(u.vip_until).getTime() : Date.now();
+  const until = new Date(base + 30 * 86400000).toISOString();
+  await updateUser(id, { vip_until: until },
+    "VIP activ până la " + fmtDate(until) + " pentru " + (u.email || "utilizator") + ".");
+}
+
+async function addFreeEpisode(id) {
+  const u = findUser(id); if (!u) return;
+  await updateUser(id, { free_episodes: (u.free_episodes || 0) + 1 },
+    "Am adăugat un episod gratuit pentru " + (u.email || "utilizator") + ".");
+}
+
+document.getElementById("search").addEventListener("input", renderUsers);
+init();
+</script>
+</body>
+</html>

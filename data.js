@@ -54,7 +54,7 @@ const SCENA_CATALOG = [
     description: "Două inimi, un joc periculos și o alegere care poate schimba totul.",
     status: "În curând",
     label: "ROMANTIC",
-    poster: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85",
+    poster: "images/jocul-iubirii-poster.jpg",
     gradient: "linear-gradient(160deg,#5b2a3d,#171016)",
     posterSub: "IUBIRE • ALEGERI",
     episodes: [
@@ -72,7 +72,7 @@ const SCENA_CATALOG = [
     description: "În spatele unei familii aparent perfecte se ascunde o trădare care amenință să distrugă totul.",
     status: "În curând",
     label: "DRAMĂ",
-    poster: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=85",
+    poster: "images/tradarea-poster.jpg",
     gradient: "linear-gradient(160deg,#26303d,#0e1016)",
     posterSub: "SECRETE • DESTINE",
     episodes: [
@@ -90,7 +90,7 @@ const SCENA_CATALOG = [
     description: "Un mesaj anonim deschide o anchetă în care nimeni nu pare nevinovat.",
     status: "În curând",
     label: "THRILLER",
-    poster: null,
+    poster: "images/ultimul-secret-poster.jpg",
     gradient: "linear-gradient(165deg,#12333a 0%,#0b1c22 55%,#06090d 100%)",
     posterSub: "NIMIC NU E CEEA CE PARE",
     episodes: [
@@ -108,7 +108,7 @@ const SCENA_CATALOG = [
     description: "O poveste despre a doua șansă, distanță și curajul de a iubi din nou.",
     status: "În curând",
     label: "ROMANTIC",
-    poster: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85",
+    poster: "images/dincolo-de-noi-poster.jpg",
     gradient: "linear-gradient(160deg,#4d3421,#171008)",
     posterSub: "DOUĂ INIMI • UN SECRET",
     episodes: [
@@ -126,7 +126,7 @@ const SCENA_CATALOG = [
     description: "O descoperire imposibilă deschide poarta către un univers necunoscut.",
     status: "În curând",
     label: "SCI-FI",
-    poster: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=85",
+    poster: "images/lumea-de-dincolo-poster.jpg",
     gradient: "linear-gradient(160deg,#1d2440,#080a16)",
     posterSub: "UNIVERSURI PARALELE",
     episodes: [
@@ -144,7 +144,7 @@ const SCENA_CATALOG = [
     description: "O cursă contra cronometru începe după ce un om obișnuit devine ținta unei conspirații.",
     status: "În curând",
     label: "ACȚIUNE",
-    poster: null,
+    poster: "images/fara-scapare-poster.jpg",
     gradient: "linear-gradient(165deg,#571f1f 0%,#2a0f12 55%,#0d0608 100%)",
     posterSub: "CURSA A ÎNCEPUT",
     episodes: [
@@ -162,7 +162,7 @@ const SCENA_CATALOG = [
     description: "Într-o lume a aparențelor, fiecare ascunde ceva. Dar cine va spune primul adevărul?",
     status: "În curând",
     label: "DRAMĂ",
-    poster: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85",
+    poster: "images/masca-adevarului-poster.jpg",
     gradient: "linear-gradient(160deg,#33402a,#0f140c)",
     posterSub: "CINE ASCUNDE ADEVĂRUL?",
     episodes: [

@@ -10,6 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://adrianchitic1995-blip.github.io/scena-app/images/regatul-hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0a10">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SCENA">
 <title>SCENA — Povești fără limite</title>
 <style>
 :root{--bg:#09080b;--panel:#151218;--panel2:#201923;--gold:#d8b36b;--gold2:#f1d59b;--wine:#61243b;--muted:#a9a0a5;--line:#302832}
@@ -289,6 +296,13 @@ async function scenaSyncPrize(prize) {
   } catch (e) {}
 }
 renderBalance();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

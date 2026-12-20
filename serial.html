@@ -27,6 +27,8 @@ h2{font:26px Georgia,serif;margin:32px 0 16px}
 .num{font:26px Georgia,serif;color:var(--gold);min-width:34px}
 .episode strong{font-size:14px}
 .episode p{font-size:12px;margin:5px 0 0}
+.badge{display:inline-block;margin-top:7px;border:1px solid #74543b;border-radius:20px;padding:3px 9px;font-size:9px;letter-spacing:1.2px;color:var(--gold);background:#171116}
+.badge.free{border-color:#3f6b4f;color:#9fd8ae;background:#101a13}
 .play{margin-left:auto;background:var(--gold);color:#17120c;border-radius:30px;padding:9px 13px;font-size:11px;font-weight:bold;white-space:nowrap}
 .note{font-size:11px;color:#928990;margin-top:22px}
 footer{text-align:center;color:#81777e;padding:30px 15px;font-size:11px}
@@ -70,9 +72,12 @@ if (!show) {
     document.getElementById("hero").style.backgroundImage =
       `linear-gradient(90deg,#09080bf2,#09080b88),url('${show.poster.replace("w=700", "w=1400")}')`;
   }
-  document.getElementById("episodes").innerHTML = show.episodes.map((ep, i) =>
-    `<a class="episode" href="watch.html?id=${encodeURIComponent(id)}&ep=${i + 1}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${ep[0]}</strong><p>${ep[1]}</p></span><span class="play">${ep[2] ? "▶ VEZI" : "ÎN CURÂND"}</span></a>`
-  ).join("");
+  document.getElementById("episodes").innerHTML = show.episodes.map((ep, i) => {
+    const badge = i < 5
+      ? '<span class="badge free">GRATUIT</span>'
+      : '<span class="badge">VIP · 30 COINS</span>';
+    return `<a class="episode" href="watch.html?id=${encodeURIComponent(id)}&ep=${i + 1}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${ep[0]}</strong><p>${ep[1]}</p>${badge}</span><span class="play">${ep[2] ? "▶ VEZI" : "ÎN CURÂND"}</span></a>`;
+  }).join("");
 }
 </script>
 </body>

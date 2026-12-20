@@ -162,3 +162,38 @@ async function scenaMigrateWheel() {
     return true;
   } catch (e) { return false; }
 }
+
+// Buton „Instalează aplicația SCENA" (PWA, direct din site, fără magazin).
+(function () {
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferred = e;
+    showBtn();
+  });
+  window.addEventListener("appinstalled", () => {
+    const b = document.getElementById("scena-install");
+    if (b) b.remove();
+  });
+  function showBtn() {
+    if (document.getElementById("scena-install")) return;
+    if (window.matchMedia("(display-mode: standalone)").matches) return;
+    const btn = document.createElement("button");
+    btn.id = "scena-install";
+    btn.type = "button";
+    btn.textContent = "⬇ INSTALEAZĂ APLICAȚIA SCENA";
+    btn.style.cssText = "position:fixed;left:16px;right:16px;bottom:84px;z-index:60;" +
+      "background:linear-gradient(135deg,#e8c476,#b98a2f);color:#171106;border:none;" +
+      "border-radius:14px;padding:15px;font-weight:800;letter-spacing:.08em;" +
+      "font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);";
+    btn.onclick = async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      const choice = await deferred.userChoice;
+      deferred = null;
+      if (choice && choice.outcome === "accepted") btn.remove();
+      else btn.style.display = "none";
+    };
+    document.body.appendChild(btn);
+  }
+})();

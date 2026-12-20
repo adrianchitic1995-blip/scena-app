@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09080b">
 <meta name="description" content="Serial SCENA — mini-seriale cinematografice românești.">
+<meta property="og:title" content="Serial SCENA — Povești fără limite">
+<meta property="og:description" content="Mini-seriale cinematografice românești pe SCENA.">
+<meta property="og:type" content="video.tv_show">
+<meta property="og:image" content="https://adrianchitic1995-blip.github.io/scena-app/images/regatul-hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Serial | SCENA</title>
 <style>
@@ -35,6 +39,18 @@ footer{text-align:center;color:#81777e;padding:30px 15px;font-size:11px}
 footer nav{display:flex;gap:16px;justify-content:center;margin-top:10px}
 footer a:hover{color:var(--gold)}
 @media(max-width:560px){main{padding:14px}.hero{min-height:270px;padding:25px 20px}.episode{gap:10px;padding:13px}.play{padding:8px 10px;font-size:10px}}
+
+.fav-btn{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #d8b36b88;background:#120d11c9;color:#f1d59b;font-size:17px;line-height:1;cursor:pointer}
+.fav-btn.fav-on{color:#ff5d7a;border-color:#ff5d7a}
+.share-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.share-label{font-size:9px;letter-spacing:2px;color:#a9a0a5}
+.share-btn{border:1px solid #74543b;background:#171116;color:#f1d59b;padding:8px 13px;border-radius:20px;font-size:11px;cursor:pointer;text-decoration:none}
+.share-btn:hover{border-color:#d8b36b}
+#listaMea{display:none}
+#listaMea.show{display:block}
+
+.hero-actions{display:flex;gap:10px;align-items:center;margin-top:18px;position:relative}
+.fav-btn.static{position:static;width:auto;height:auto;border-radius:20px;padding:8px 15px;font-size:12px}
 </style>
 </head>
 <body>
@@ -46,6 +62,8 @@ footer a:hover{color:var(--gold)}
 <h1 id="title">Serial SCENA</h1>
 <p id="description">Descoperă povestea.</p>
 <div class="meta" id="meta"></div>
+<div class="hero-actions"><button type="button" class="fav-btn static" id="favBtn" aria-label="Adaugă în Lista mea">♡ Lista mea</button></div>
+<div class="share-box" id="shareBox"></div>
 </section>
 <h2>Episoade</h2>
 <div id="episodes"></div>
@@ -54,6 +72,8 @@ footer a:hover{color:var(--gold)}
 <footer>© 2026 SCENA · Povești fără limite
 <nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="contact.html">Contact</a></nav>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
 <script src="data.js?v=6"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
@@ -62,12 +82,31 @@ if (!show) {
   document.getElementById("title").textContent = "Serial indisponibil";
   document.getElementById("description").textContent = "Nu am găsit acest titlu. Revino la catalog.";
   document.getElementById("episodes").innerHTML = '<a class="back" href="index.html">Înapoi la catalog</a>';
+  document.getElementById("favBtn").style.display = "none";
 } else {
   document.title = show.title + " | SCENA";
   document.getElementById("title").textContent = show.title;
   document.getElementById("tag").textContent = "SCENA ORIGINAL • " + show.genreLabel;
   document.getElementById("description").textContent = show.description;
   document.getElementById("meta").textContent = show.meta + " · " + show.episodes.length + " episoade · " + show.episodes.filter(ep => ep[2]).length + " disponibile";
+  const favBtn = document.getElementById("favBtn");
+  favBtn.dataset.show = show.id;
+  const paintFavLabel = () => {
+    favBtn.textContent = favBtn.classList.contains("fav-on") ? "♥ În Lista mea" : "♡ Lista mea";
+  };
+  scenaInitHearts(paintFavLabel).then(paintFavLabel);
+  scenaShareBox(document.getElementById("shareBox"), {
+    title: show.title + " | SCENA",
+    text: "Uită-te la „" + show.title + "” pe SCENA — mini-seriale cinematografice românești:",
+    url: location.origin + location.pathname + "?id=" + encodeURIComponent(show.id)
+  });
+  const setOg = (prop, val) => {
+    const m = document.querySelector('meta[property="' + prop + '"]');
+    if (m) m.setAttribute("content", val);
+  };
+  setOg("og:title", show.title + " | SCENA");
+  setOg("og:description", show.description);
+  if (show.poster) setOg("og:image", new URL(show.poster, location.href).href);
   if (show.poster) {
     document.getElementById("hero").style.backgroundImage =
       `linear-gradient(90deg,#09080bf2,#09080b88),url('${show.poster.replace("w=700", "w=1400")}')`;

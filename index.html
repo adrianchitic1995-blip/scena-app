@@ -91,6 +91,15 @@ footer a:hover{color:var(--gold)}
 .empty{display:none;color:var(--muted);font-size:13px;padding:20px 0}
 @media(max-width:850px){.nav{display:none}.hero{min-height:400px;margin:12px 3% 0;background-position:58% center}.hero-content{padding:60px 7% 48px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.section{padding-left:4%;padding-right:4%}.vip-strip{margin-left:4%;margin-right:4%}}
 @media(max-width:560px){body{padding-bottom:72px}.topbar{height:58px;padding:0 4%}.brand{font-size:23px}.vip-btn{padding:8px 10px;font-size:9px}.hero{min-height:385px;margin:10px 10px 0;background-position:62% center}.hero-content{padding:55px 22px 40px}.hero p{font-size:12px;max-width:285px}.hero h1{font-size:43px}.secondary{margin-left:4px;padding:12px 12px}.section{padding:28px 14px 0}.section h2{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.poster .poster-title{font-size:20px}.card-info strong{font-size:14px}.vip-strip{margin:32px 14px 0;padding:19px;display:block}.vip-strip h2{font-size:23px}.vip-strip p{font-size:11px;margin-bottom:15px}.wheel-wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 16px}.wheel{width:220px;height:220px}.wheel-copy h3{font-size:22px}.wheel-copy p{font-size:11px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;background:#100e12f5;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center;backdrop-filter:blur(12px)}.bottom-nav a{font-size:9px;color:#b7adb2;text-align:center}.bottom-nav b{display:block;color:var(--gold);font-size:16px;margin-bottom:3px}footer{padding:22px 15px;margin-top:35px;display:block;text-align:center;line-height:2}footer nav{justify-content:center}}
+
+.fav-btn{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #d8b36b88;background:#120d11c9;color:#f1d59b;font-size:17px;line-height:1;cursor:pointer}
+.fav-btn.fav-on{color:#ff5d7a;border-color:#ff5d7a}
+.share-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.share-label{font-size:9px;letter-spacing:2px;color:#a9a0a5}
+.share-btn{border:1px solid #74543b;background:#171116;color:#f1d59b;padding:8px 13px;border-radius:20px;font-size:11px;cursor:pointer;text-decoration:none}
+.share-btn:hover{border-color:#d8b36b}
+#listaMea{display:none}
+#listaMea.show{display:block}
 </style>
 </head>
 <body>
@@ -114,6 +123,11 @@ footer a:hover{color:var(--gold)}
 <section class="continue" id="continueWatching">
   <div><h2>Continuă vizionarea</h2><p id="continueText"></p></div>
   <a class="primary" id="continueLink" href="#">▶ CONTINUĂ</a>
+</section>
+
+<section class="section" id="listaMea">
+  <div class="section-head"><div><h2>♥ Lista mea</h2><p>Serialele tale favorite, salvate pe cont.</p></div></div>
+  <div class="grid" id="listaMeaGrid"></div>
 </section>
 
 <section class="section" id="seriale">
@@ -149,16 +163,30 @@ footer a:hover{color:var(--gold)}
 <script src="auth.js"></script>
 <script src="data.js?v=6"></script>
 <script>
-const catalogEl = document.getElementById("catalog");
-catalogEl.innerHTML = SCENA_CATALOG.map((show) => {
+function cardHTML(show) {
   const bg = show.poster
     ? `background-image:url('${show.poster}')`
     : `background:${show.gradient}`;
   return `<a class="card" data-title="${show.title}" data-genre="${show.genre}" href="serial.html?id=${encodeURIComponent(show.id)}">
     <div class="poster" style="${bg}"><span class="label">${show.label}</span>
+    <button type="button" class="fav-btn" data-show="${show.id}" aria-label="Adaugă ${show.title} în Lista mea">♡</button>
     <div class="poster-title">${show.title}<span class="poster-sub">${show.posterSub}</span></div></div>
     <div class="card-info"><strong>${show.title}</strong><span>${show.genre} · ${show.status}</span></div></a>`;
-}).join("");
+}
+const catalogEl = document.getElementById("catalog");
+catalogEl.innerHTML = SCENA_CATALOG.map(cardHTML).join("");
+
+async function renderListaMea() {
+  const favs = await scenaFavoriteIds();
+  const section = document.getElementById("listaMea");
+  if (!favs || !favs.length) { section.classList.remove("show"); return; }
+  const shows = SCENA_CATALOG.filter((show) => favs.includes(show.id));
+  document.getElementById("listaMeaGrid").innerHTML = shows.map(cardHTML).join("");
+  section.classList.add("show");
+  scenaInitHearts(renderListaMea);
+}
+scenaInitHearts(renderListaMea);
+renderListaMea();
 
 try {
   const progress = JSON.parse(localStorage.getItem("scena-progress") || "null");
@@ -173,7 +201,7 @@ try {
 } catch (e) {}
 
 let activeFilter = "Toate";
-const cards = [...document.querySelectorAll(".card")];
+const cards = [...document.querySelectorAll("#catalog .card")];
 function filterCatalog() {
   const q = document.getElementById("search").value.trim().toLocaleLowerCase("ro");
   let visible = 0;

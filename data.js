@@ -2,7 +2,8 @@
 // Pentru a adăuga un serial nou, adaugă o intrare în lista de mai jos.
 // Câmpuri: id (folosit în URL), title, genre (pentru filtre), genreLabel,
 // meta, description, status, poster (URL imagine sau null), gradient
-// (folosit când poster e null), posterSub, episodes: [titlu, descriere].
+// (folosit când poster e null), posterSub,
+// episodes: [titlu, descriere, video (opțional), poster video (opțional)].
 
 const SCENA_CATALOG = [
   {
@@ -12,13 +13,13 @@ const SCENA_CATALOG = [
     genreLabel: "FANTASY",
     meta: "Fantasy · Mister · Romantic",
     description: "O iubire interzisă. Un regat blestemat. Un secret care poate schimba destinele tuturor.",
-    status: "3 episoade demo",
+    status: "Episodul 1 disponibil",
     label: "SCENA ORIGINAL",
     poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85",
     gradient: "linear-gradient(160deg,#39243e,#111019)",
     posterSub: "FANTASY • MISTER",
     episodes: [
-      ["Moștenitoarea", "Un secret vechi amenință tronul."],
+      ["Moștenitoarea", "Un secret vechi amenință tronul.", "videos/regatul-umbrelor-ep1.mp4", "videos/regatul-umbrelor-ep1.jpg"],
       ["Jurământul", "O promisiune poate schimba destine."],
       ["Umbrele se trezesc", "Pericolul se apropie de regat."]
     ]

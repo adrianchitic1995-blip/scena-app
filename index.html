@@ -65,11 +65,13 @@ url('images/regatul-hero.jpg') center 43%/cover}
 .vip-strip h2{font:27px Georgia,serif;color:var(--gold2);margin:7px 0}
 .vip-strip p{color:#c7b9b6;font-size:12px;line-height:1.6;margin:0;max-width:530px}
 .vip-strip .primary{white-space:nowrap}
-.wheel-wrap{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:center;background:linear-gradient(120deg,#17121a,#100e12);border:1px solid var(--line);border-radius:7px;padding:24px}
-.wheel{width:200px;height:200px;border-radius:50%;border:6px solid #d8b36b;position:relative;background:conic-gradient(#64283d 0 60deg,#201b27 60deg 120deg,#8a653d 120deg 180deg,#261c2a 180deg 240deg,#744354 240deg 300deg,#2c2530 300deg 360deg);box-shadow:0 0 0 5px #33252b,0 8px 25px #0009;transition:transform 4s cubic-bezier(.12,.75,.1,1)}
+.wheel-wrap{display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:center;background:linear-gradient(120deg,#17121a,#100e12);border:1px solid var(--line);border-radius:7px;padding:24px}
+.wheel{width:230px;height:230px;border-radius:50%;border:6px solid #d8b36b;position:relative;background:conic-gradient(#64283d 0 45deg,#201b27 45deg 90deg,#8a653d 90deg 135deg,#261c2a 135deg 180deg,#744354 180deg 225deg,#2c2530 225deg 270deg,#a8842c 270deg 315deg,#1a151e 315deg 360deg);box-shadow:0 0 0 5px #33252b,0 8px 25px #0009;transition:transform 5s cubic-bezier(.12,.75,.08,1)}
+.wheel .seg{position:absolute;left:50%;top:50%;width:74px;margin-left:-37px;text-align:center;font:700 10px/1.25 Arial;color:#f3e2b3;text-shadow:0 1px 3px #000;letter-spacing:.4px;pointer-events:none}
+.balance{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.balance span{border:1px solid #74543b;border-radius:20px;padding:6px 12px;font-size:11px;color:var(--gold2);background:#171116}
 .wheel:before{content:"";position:absolute;inset:12px;border:1px solid #e8c98c99;border-radius:50%}
 .wheel:after{content:"SCENA";position:absolute;inset:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#100d12;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:10px Georgia;letter-spacing:1px}
-.pointer{position:absolute;top:-11px;left:calc(50% - 9px);border-left:9px solid transparent;border-right:9px solid transparent;border-top:0;border-bottom:19px solid var(--gold2);z-index:2}
+.pointer{position:absolute;top:-8px;left:calc(50% - 10px);border-left:10px solid transparent;border-right:10px solid transparent;border-top:20px solid var(--gold2);border-bottom:0;z-index:2;filter:drop-shadow(0 2px 2px #000)}
 .wheel-copy h3{font:24px Georgia,serif;margin:0 0 8px}
 .wheel-copy p{font-size:12px;color:var(--muted);line-height:1.7;max-width:500px}
 .wheel-copy button{margin-top:8px}
@@ -81,7 +83,7 @@ footer a:hover{color:var(--gold)}
 .continue{display:none;margin:22px 4.5% 0;padding:16px 20px;border:1px solid #74543b;border-radius:6px;background:linear-gradient(110deg,#211722,#141017);align-items:center;justify-content:space-between;gap:16px}.continue.show{display:flex}.continue h2{font:19px Georgia,serif;margin:0 0 4px}.continue p{color:var(--muted);font-size:11px;margin:0}.continue .primary{white-space:nowrap}
 .empty{display:none;color:var(--muted);font-size:13px;padding:20px 0}
 @media(max-width:850px){.nav{display:none}.hero{min-height:400px;margin:12px 3% 0;background-position:58% center}.hero-content{padding:60px 7% 48px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.section{padding-left:4%;padding-right:4%}.vip-strip{margin-left:4%;margin-right:4%}}
-@media(max-width:560px){body{padding-bottom:72px}.topbar{height:58px;padding:0 4%}.brand{font-size:23px}.vip-btn{padding:8px 10px;font-size:9px}.hero{min-height:385px;margin:10px 10px 0;background-position:62% center}.hero-content{padding:55px 22px 40px}.hero p{font-size:12px;max-width:285px}.hero h1{font-size:43px}.secondary{margin-left:4px;padding:12px 12px}.section{padding:28px 14px 0}.section h2{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.poster .poster-title{font-size:20px}.card-info strong{font-size:14px}.vip-strip{margin:32px 14px 0;padding:19px;display:block}.vip-strip h2{font-size:23px}.vip-strip p{font-size:11px;margin-bottom:15px}.wheel-wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 16px}.wheel{width:190px;height:190px}.wheel-copy h3{font-size:22px}.wheel-copy p{font-size:11px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;background:#100e12f5;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center;backdrop-filter:blur(12px)}.bottom-nav a{font-size:9px;color:#b7adb2;text-align:center}.bottom-nav b{display:block;color:var(--gold);font-size:16px;margin-bottom:3px}footer{padding:22px 15px;margin-top:35px;display:block;text-align:center;line-height:2}footer nav{justify-content:center}}
+@media(max-width:560px){body{padding-bottom:72px}.topbar{height:58px;padding:0 4%}.brand{font-size:23px}.vip-btn{padding:8px 10px;font-size:9px}.hero{min-height:385px;margin:10px 10px 0;background-position:62% center}.hero-content{padding:55px 22px 40px}.hero p{font-size:12px;max-width:285px}.hero h1{font-size:43px}.secondary{margin-left:4px;padding:12px 12px}.section{padding:28px 14px 0}.section h2{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.poster .poster-title{font-size:20px}.card-info strong{font-size:14px}.vip-strip{margin:32px 14px 0;padding:19px;display:block}.vip-strip h2{font-size:23px}.vip-strip p{font-size:11px;margin-bottom:15px}.wheel-wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 16px}.wheel{width:220px;height:220px}.wheel-copy h3{font-size:22px}.wheel-copy p{font-size:11px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;background:#100e12f5;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center;backdrop-filter:blur(12px)}.bottom-nav a{font-size:9px;color:#b7adb2;text-align:center}.bottom-nav b{display:block;color:var(--gold);font-size:16px;margin-bottom:3px}footer{padding:22px 15px;margin-top:35px;display:block;text-align:center;line-height:2}footer nav{justify-content:center}}
 </style>
 </head>
 <body>
@@ -126,8 +128,8 @@ footer a:hover{color:var(--gold)}
 <section class="section" id="roata">
   <div class="section-head"><div><h2>Roata norocului</h2><p>O surpriză te poate aștepta la fiecare rotire.</p></div></div>
   <div class="wheel-wrap">
-    <div style="position:relative"><div class="pointer"></div><div class="wheel" id="wheel"></div></div>
-    <div class="wheel-copy"><div class="eyebrow">UN MIC BONUS SCENA</div><h3>Încearcă-ți norocul</h3><p>Roata este momentan o demonstrație vizuală. Premiile și limita de o rotire pe zi vor fi activate când conectăm conturile și baza de date, pentru ca recompensele să fie acordate corect.</p><button class="primary" id="spin" onclick="spinWheel()">ÎNVÂRTE ROATA</button><div id="prize" aria-live="polite"></div></div>
+    <div style="position:relative"><div class="pointer"></div><div class="wheel" id="wheel" role="img" aria-label="Roata norocului cu premiile: 10 coins, VIP 1 zi, 20 coins, episod gratuit, 50 coins, încă o rotire, 100 coins, mai încearcă mâine"></div></div>
+    <div class="wheel-copy"><div class="eyebrow">UN MIC BONUS SCENA</div><h3>Încearcă-ți norocul</h3><p>Ai o rotire gratuită în fiecare zi. Coins, zilele VIP și episoadele gratuite câștigate se salvează în acest browser și le vei putea folosi la deblocarea episoadelor.</p><button class="primary" id="spin" onclick="spinWheel()">ÎNVÂRTE ROATA</button><div id="prize" aria-live="polite"></div><div class="balance" id="balance"></div></div>
   </div>
 </section>
 </main>
@@ -182,29 +184,87 @@ document.querySelectorAll("#filters button").forEach((btn) => btn.addEventListen
 }));
 document.getElementById("search").addEventListener("input", filterCatalog);
 
+const WHEEL_PRIZES = [
+  {label:"10\nCOINS", type:"coins", amount:10, weight:30, msg:"Ai câștigat 10 coins!"},
+  {label:"VIP\n1 ZI", type:"vip", amount:1, weight:5, msg:"Ai câștigat VIP pentru 1 zi!"},
+  {label:"20\nCOINS", type:"coins", amount:20, weight:20, msg:"Ai câștigat 20 coins!"},
+  {label:"EPISOD\nGRATUIT", type:"episode", amount:1, weight:7, msg:"Ai câștigat 1 episod gratuit!"},
+  {label:"50\nCOINS", type:"coins", amount:50, weight:10, msg:"Ai câștigat 50 coins!"},
+  {label:"ÎNCĂ O\nROTIRE", type:"spin", amount:1, weight:10, msg:"Ai câștigat încă o rotire!"},
+  {label:"100\nCOINS", type:"coins", amount:100, weight:3, msg:"Premiul mare: 100 coins!"},
+  {label:"MAI ÎNCEARCĂ\nMÂINE", type:"none", amount:0, weight:15, msg:"De data asta nimic. Revino mâine!"}
+];
+const wheelEl = document.getElementById("wheel");
+WHEEL_PRIZES.forEach((prize, i) => {
+  const seg = document.createElement("span");
+  seg.className = "seg";
+  seg.innerHTML = prize.label.replace("\n", "<br>");
+  const center = i * 45 + 22.5;
+  seg.style.transform = "rotate(" + center + "deg) translateY(-82px) rotate(90deg)";
+  seg.style.transformOrigin = "center center";
+  wheelEl.appendChild(seg);
+});
+function wheelState() {
+  try {
+    return Object.assign({coins:0, vipUntil:0, freeEpisodes:0, extraSpins:0, lastSpin:""},
+      JSON.parse(localStorage.getItem("scena-wheel") || "{}"));
+  } catch (e) { return {coins:0, vipUntil:0, freeEpisodes:0, extraSpins:0, lastSpin:""}; }
+}
+function saveWheelState(st) { try { localStorage.setItem("scena-wheel", JSON.stringify(st)); } catch (e) {} }
+function todayKey() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
+function spinsAvailable(st) { return (st.lastSpin === todayKey() ? 0 : 1) + (st.extraSpins || 0); }
+function renderBalance() {
+  const st = wheelState();
+  const vip = st.vipUntil > Date.now();
+  document.getElementById("balance").innerHTML =
+    "<span>🪙 " + st.coins + " coins</span>" +
+    "<span>🎟 " + st.freeEpisodes + " episoade gratuite</span>" +
+    "<span>✦ VIP: " + (vip ? "activ până la " + new Date(st.vipUntil).toLocaleDateString("ro-RO") : "inactiv") + "</span>";
+  const btn = document.getElementById("spin");
+  if (!spinning) {
+    const left = spinsAvailable(st);
+    btn.disabled = left === 0;
+    btn.textContent = left === 0 ? "REVINO MÂINE" : (st.extraSpins > 0 && st.lastSpin === todayKey() ? "ÎNVÂRTE ROATA (rotire bonus)" : "ÎNVÂRTE ROATA");
+  }
+}
 let spinning = false;
 let wheelRotation = 0;
+function pickPrize() {
+  const total = WHEEL_PRIZES.reduce((a, p) => a + p.weight, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < WHEEL_PRIZES.length; i++) { r -= WHEEL_PRIZES[i].weight; if (r < 0) return i; }
+  return WHEEL_PRIZES.length - 1;
+}
 function spinWheel() {
   if (spinning) return;
+  const st = wheelState();
+  if (spinsAvailable(st) === 0) return;
   spinning = true;
-  const btn = document.getElementById("spin"), wheel = document.getElementById("wheel"), out = document.getElementById("prize");
+  const btn = document.getElementById("spin"), out = document.getElementById("prize");
   btn.disabled = true;
   btn.textContent = "SE ÎNVÂRTE...";
   out.textContent = "";
-  const prizes = ["50 coins (demo)", "VIP 1 zi (demo)", "Încă o rotire (demo)", "200 coins (demo)", "VIP 7 zile (demo)", "Mai încearcă!"];
-  const prizeIndex = Math.floor(Math.random() * prizes.length);
-  // Segmentele au câte 60°; rotim astfel încât segmentul premiului să ajungă sus, la indicator.
-  const target = 360 - (prizeIndex * 60 + 30);
+  const prizeIndex = pickPrize();
+  const prize = WHEEL_PRIZES[prizeIndex];
+  const target = 360 - (prizeIndex * 45 + 22.5);
   const current = ((wheelRotation % 360) + 360) % 360;
-  wheelRotation += 1800 + ((target - current) + 360) % 360;
-  wheel.style.transform = `rotate(${wheelRotation}deg)`;
+  wheelRotation += 2160 + ((target - current) + 360) % 360;
+  wheelEl.style.transform = "rotate(" + wheelRotation + "deg)";
   setTimeout(() => {
-    out.textContent = "Rezultat demonstrativ: " + prizes[prizeIndex] + ". Nu s-a acordat niciun premiu real.";
-    btn.disabled = false;
-    btn.textContent = "ÎNVÂRTE DIN NOU";
+    const now = wheelState();
+    if (now.lastSpin === todayKey() && now.extraSpins > 0) now.extraSpins -= 1;
+    now.lastSpin = todayKey();
+    if (prize.type === "coins") now.coins += prize.amount;
+    if (prize.type === "episode") now.freeEpisodes += prize.amount;
+    if (prize.type === "spin") now.extraSpins += prize.amount;
+    if (prize.type === "vip") now.vipUntil = Math.max(now.vipUntil || 0, Date.now()) + prize.amount * 86400000;
+    saveWheelState(now);
+    out.textContent = prize.msg;
     spinning = false;
-  }, 4100);
+    renderBalance();
+  }, 5100);
 }
+renderBalance();
 </script>
 </body>
 </html>

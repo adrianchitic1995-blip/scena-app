@@ -94,27 +94,20 @@ function scenaShareBox(el, opts) {
   if (!el) return;
   const url = opts.url || location.href;
   const text = opts.text || opts.title;
-  const enc = encodeURIComponent;
-  let html = '<span class="share-label">DISTRIBUIE</span>';
-  if (navigator.share) {
-    html += '<button type="button" class="share-btn share-native">↗ Distribuie</button>';
-  }
-  html += '<a class="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' +
-    enc(text + " " + url) + '">WhatsApp</a>';
-  html += '<a class="share-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' +
-    enc(url) + '">Facebook</a>';
-  html += '<a class="share-btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
-    enc(url) + "&text=" + enc(text) + '">Telegram</a>';
-  html += '<button type="button" class="share-btn share-copy">Copiază linkul</button>';
-  el.innerHTML = html;
-  const native = el.querySelector(".share-native");
-  if (native) native.addEventListener("click", () => {
-    navigator.share({ title: opts.title, text: text, url: url }).catch(() => {});
-  });
-  const copy = el.querySelector(".share-copy");
-  copy.addEventListener("click", async () => {
+  // Un singur buton: deschide meniul de distribuire al telefonului,
+  // unde utilizatorul alege aplicația (WhatsApp, Messenger, Snapchat etc.)
+  el.innerHTML = '<button type="button" class="share-btn share-main">↗ DISTRIBUIE</button>' +
+    '<span class="share-msg" aria-live="polite"></span>';
+  el.querySelector(".share-main").addEventListener("click", async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: opts.title, text: text, url: url }); } catch (e) {}
+      return;
+    }
+    // Fallback pentru browsere fără meniu de distribuire: copiază linkul
+    const msg = el.querySelector(".share-msg");
     try {
       await navigator.clipboard.writeText(url);
+      msg.textContent = "Link copiat!";
     } catch (e) {
       const ta = document.createElement("textarea");
       ta.value = url;
@@ -122,8 +115,8 @@ function scenaShareBox(el, opts) {
       ta.select();
       document.execCommand("copy");
       ta.remove();
+      msg.textContent = "Link copiat!";
     }
-    copy.textContent = "Link copiat ✓";
-    setTimeout(() => { copy.textContent = "Copiază linkul"; }, 2000);
+    setTimeout(() => { msg.textContent = ""; }, 2500);
   });
 }

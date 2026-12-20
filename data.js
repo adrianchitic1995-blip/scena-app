@@ -13,14 +13,14 @@ const SCENA_CATALOG = [
     genreLabel: "FANTASY",
     meta: "Fantasy · Mister · Romantic",
     description: "O iubire interzisă. Un regat blestemat. Un secret care poate schimba destinele tuturor.",
-    status: "Episodul 1 disponibil",
-    label: "EPISODUL 1 GRATUIT",
+    status: "2 episoade disponibile",
+    label: "EPISOADE GRATUITE",
     poster: "images/regatul-poster.jpg",
     gradient: "linear-gradient(160deg,#39243e,#111019)",
     posterSub: "FANTASY • MISTER",
     episodes: [
       ["Moștenitoarea", "Un secret vechi amenință tronul.", "videos/regatul-umbrelor-ep1.mp4", "videos/regatul-umbrelor-ep1.jpg"],
-      ["Jurământul", "O promisiune poate schimba destine."],
+      ["Jurământul", "O promisiune poate schimba destine.", "videos/regatul-umbrelor-ep2.mp4", "videos/regatul-umbrelor-ep2.jpg"],
       ["Umbrele se trezesc", "Pericolul se apropie de regat."]
     ]
   },

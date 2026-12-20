@@ -81,6 +81,9 @@ footer nav{display:flex;gap:16px}
 
   <div class="card hidden" id="profileCard">
     <p class="lead" id="who"></p>
+    <label for="username">NUME DE UTILIZATOR</label>
+    <input id="username" type="text" maxlength="24" placeholder="Cum vrei să ți se spună pe SCENA">
+    <button class="btn secondary" onclick="saveUsername()">SALVEAZĂ NUMELE</button>
     <div class="balance">
       <div><b id="coins">0</b><span>🪙 coins</span></div>
       <div><b id="freeEps">0</b><span>🎟 episoade gratuite</span></div>
@@ -158,6 +161,22 @@ async function setNewPass() {
   history.replaceState(null, "", location.pathname);
   render();
 }
+async function saveUsername() {
+  const name = document.getElementById("username").value.trim();
+  const m = document.getElementById("msg2");
+  if (name.length < 3) { m.textContent = "Numele trebuie să aibă minimum 3 caractere."; return; }
+  const user = await scenaUser();
+  const { error } = await scenaSupabase().from("profiles")
+    .update({ username: name }).eq("id", user.id);
+  if (error) {
+    m.textContent = error.message.includes("duplicate") || error.message.includes("unique")
+      ? "Numele ăsta e deja luat de alt utilizator. Alege altul."
+      : "Nu am putut salva numele: " + error.message;
+    return;
+  }
+  m.textContent = "Gata, de acum ești " + name + " pe SCENA!";
+  render();
+}
 async function signOut() {
   await scenaSupabase().auth.signOut();
   render();
@@ -173,7 +192,10 @@ async function render() {
   const p = await scenaProfile();
   document.getElementById("title").textContent = "Contul meu";
   document.getElementById("lead").textContent = "Soldul și premiile tale, salvate pe cont.";
-  document.getElementById("who").textContent = "Conectat ca " + user.email;
+  document.getElementById("who").textContent = p && p.username
+      ? "Salut, " + p.username + "! (" + user.email + ")"
+      : "Conectat ca " + user.email + ". Alege-ți un nume de utilizator mai jos.";
+  if (p && p.username) document.getElementById("username").value = p.username;
   if (p) {
     document.getElementById("coins").textContent = p.coins;
     document.getElementById("freeEps").textContent = p.free_episodes;

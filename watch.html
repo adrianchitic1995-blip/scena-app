@@ -2,32 +2,44 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09080b">
-<meta name="description" content="Player SCENA — mini-seriale cinematografice românești.">
+<meta name="description" content="Player SCENA — mini-seriale cinematografice românești, în format vertical.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Player | SCENA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09080b;color:#f7f1e9;font-family:Arial,sans-serif}
-header{padding:18px 5%;border-bottom:1px solid #ffffff15;color:#d8b36b;font:bold 25px Georgia,serif;letter-spacing:4px}
-main{max-width:900px;margin:auto;padding:20px}
-.screen{aspect-ratio:16/9;min-height:220px;background:radial-gradient(circle at center,#3c2a3d,#100d14 70%);border:1px solid #493747;border-radius:10px;display:grid;place-items:center;text-align:center;padding:20px}
-.play{width:64px;height:64px;border:0;border-radius:50%;background:#d8b36b;color:#17120c;font-size:25px;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:#09080b;color:#f7f1e9;font-family:Arial,sans-serif}
+header{padding:14px 5%;border-bottom:1px solid #ffffff15}
+header a{color:#d8b36b;text-decoration:none;font:bold 22px Georgia,serif;letter-spacing:4px}
+main{max-width:520px;margin:auto;padding:14px 14px 30px}
+.stage{position:relative;width:min(100%,calc((100dvh - 230px)*9/16));min-width:min(100%,300px);margin:auto;aspect-ratio:9/16;background:#100d14;border:1px solid #493747;border-radius:14px;overflow:hidden}
+.stage video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at center,#3c2a3d,#100d14 70%)}
+.placeholder small{display:block;color:#c5b8c2;margin-top:14px;letter-spacing:2px}
+.play{width:72px;height:72px;border:0;border-radius:50%;background:#d8b36b;color:#17120c;font-size:28px;cursor:pointer}
 :focus-visible{outline:2px solid #d8b36b;outline-offset:2px}
-.screen small{display:block;color:#c5b8c2;margin-top:14px}
-h1{font:30px Georgia,serif;margin:22px 0 8px}p{color:#bdb3bb;line-height:1.6}
-a{color:#d8b36b;text-decoration:none}.next{display:inline-block;margin:12px 8px 0 0;padding:11px 15px;background:#d8b36b;color:#17120c;border-radius:6px;font-weight:bold;font-size:12px}
+h1{font:28px Georgia,serif;margin:20px 0 6px}
+p{color:#bdb3bb;line-height:1.6;margin:6px 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav a{padding:11px 15px;background:#d8b36b;color:#17120c;border-radius:6px;font-weight:bold;font-size:12px;text-decoration:none}
+.nav a.ghost{background:transparent;color:#d8b36b;border:1px solid #d8b36b}
 </style>
 </head>
 <body>
 <header><a href="index.html">SCENA</a></header>
 <main>
-<div class="screen"><div><button class="play" aria-label="Redare demonstrativă" onclick="alert('Videoclipul acestui episod nu a fost încă încărcat.')">▶</button><small>VIDEO ÎN PREGĂTIRE</small></div></div>
+<div class="stage" id="stage">
+  <div class="placeholder" id="placeholder"><div><button class="play" id="playBtn" aria-label="Redă episodul">▶</button><small id="placeholderText">VIDEO ÎN PREGĂTIRE</small></div></div>
+</div>
 <h1 id="episodeTitle">Episod SCENA</h1>
 <p id="seriesTitle"></p>
-<p>Acesta este playerul demonstrativ. Nu există încă un fișier video pentru acest episod.</p>
-<a class="next" id="back" href="index.html">← ÎNAPOI LA SERIAL</a>
-<a class="next" id="next" href="#">EPISODUL URMĂTOR →</a>
+<p id="episodeDesc"></p>
+<div class="nav">
+<a class="ghost" id="back" href="index.html">← ÎNAPOI LA SERIAL</a>
+<a class="ghost" id="prev" href="#">← EPISODUL ANTERIOR</a>
+<a id="next" href="#">EPISODUL URMĂTOR →</a>
+</div>
 </main>
 <script src="data.js"></script>
 <script>
@@ -36,20 +48,53 @@ const id = q.get("id");
 const show = scenaFindShow(id);
 const total = show ? show.episodes.length : 0;
 const ep = Math.max(1, Math.min(total || 1, Number(q.get("ep")) || 1));
+const stage = document.getElementById("stage");
+const placeholder = document.getElementById("placeholder");
 if (show) {
+  const episode = show.episodes[ep - 1];
   document.title = show.title + " · Episodul " + ep + " | SCENA";
-  document.getElementById("episodeTitle").textContent = show.episodes[ep - 1][0];
-  document.getElementById("seriesTitle").textContent = show.title + " · EPISODUL " + String(ep).padStart(2, "0") + " — " + show.episodes[ep - 1][1];
+  document.getElementById("episodeTitle").textContent = episode[0];
+  document.getElementById("seriesTitle").textContent = show.title + " · EPISODUL " + String(ep).padStart(2, "0");
+  document.getElementById("episodeDesc").textContent = episode[1];
   document.getElementById("back").href = "serial.html?id=" + encodeURIComponent(id);
-  if (ep < total) {
-    document.getElementById("next").href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);
+  const prev = document.getElementById("prev");
+  if (ep > 1) {
+    prev.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep - 1);
   } else {
-    document.getElementById("next").textContent = "ÎNAPOI LA SERIAL";
-    document.getElementById("next").href = "serial.html?id=" + encodeURIComponent(id);
+    prev.style.display = "none";
+  }
+  const next = document.getElementById("next");
+  if (ep < total) {
+    next.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);
+  } else {
+    next.textContent = "ÎNAPOI LA SERIAL";
+    next.href = "serial.html?id=" + encodeURIComponent(id);
+  }
+  const videoSrc = episode[2];
+  if (videoSrc) {
+    const video = document.createElement("video");
+    video.src = videoSrc;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    if (episode[3]) video.poster = episode[3];
+    video.setAttribute("aria-label", show.title + ", episodul " + ep + ": " + episode[0]);
+    placeholder.remove();
+    stage.appendChild(video);
+    video.addEventListener("ended", function () {
+      if (ep < total) {
+        location.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);
+      }
+    });
+  } else {
+    document.getElementById("playBtn").addEventListener("click", function () {
+      alert("Videoclipul acestui episod nu a fost încă încărcat.");
+    });
   }
 } else {
   document.getElementById("episodeTitle").textContent = "Episod indisponibil";
   document.getElementById("seriesTitle").textContent = "Nu am găsit acest episod.";
+  document.getElementById("prev").style.display = "none";
   document.getElementById("next").style.display = "none";
 }
 </script>

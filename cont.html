@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENA — Contul meu</title>
+<meta name="description" content="Contul tău SCENA: coins, VIP, episoade gratuite și deblocări.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0d0a10;--panel:#17121a;--line:#33252b;--gold:#d8b36b;--gold2:#e8c98c;--muted:#a99aa0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5efe8;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 5.5%;border-bottom:1px solid var(--line)}
+.brand{font:26px Georgia,serif;letter-spacing:3px;color:var(--gold2)}
+.brand small{display:block;font:8px Arial;letter-spacing:3px;color:var(--muted);margin-top:2px}
+.back{font-size:11px;letter-spacing:1.5px;color:var(--gold)}
+main{max-width:560px;margin:0 auto;padding:44px 20px 70px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+h1{font:38px/1.1 Georgia,serif;margin:10px 0 8px}
+.lead{color:#c7b9b6;font-size:13px;line-height:1.7}
+.card{background:linear-gradient(160deg,#1d1520,#120e14);border:1px solid var(--line);border-radius:8px;padding:26px 22px;margin-top:24px}
+label{display:block;font-size:11px;letter-spacing:1.5px;color:var(--muted);margin:16px 0 6px}
+input{width:100%;background:#100d12;border:1px solid var(--line);color:#fff;padding:13px 14px;border-radius:4px;font-size:14px;outline:none}
+input:focus{border-color:#9a7541}
+.btn{display:block;width:100%;text-align:center;background:linear-gradient(120deg,#8a653d,#5b3b26);border:1px solid #9a7541;color:#fff3d6;padding:14px;border-radius:4px;font-size:11px;letter-spacing:2px;cursor:pointer;margin-top:20px}
+.btn.secondary{background:transparent;color:var(--gold2)}
+#msg{min-height:20px;color:var(--gold2);font-size:13px;margin-top:16px;line-height:1.6}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.balance div{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel)}
+.balance b{display:block;font:22px Georgia,serif;color:var(--gold2)}
+.balance span{font-size:11px;color:var(--muted)}
+.hidden{display:none}
+footer{border-top:1px solid var(--line);padding:22px 5.5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#81777d;font-size:10px}
+footer nav{display:flex;gap:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">SCENA<small>POVEȘTI FĂRĂ LIMITE</small></a>
+  <a class="back" href="index.html">← ÎNAPOI LA SERIALE</a>
+</header>
+<main>
+  <div class="eyebrow">CONTUL TĂU</div>
+  <h1 id="title">Bine ai venit pe SCENA</h1>
+  <p class="lead" id="lead">Fă-ți cont gratuit ca să-ți păstrezi coins, episoadele deblocate și premiile de la roata norocului, pe orice dispozitiv.</p>
+
+  <div class="card" id="authCard">
+    <label for="email">E-MAIL</label>
+    <input id="email" type="email" autocomplete="email" placeholder="nume@exemplu.ro">
+    <label for="password">PAROLĂ</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Minimum 6 caractere">
+    <button class="btn" onclick="signIn()">CONECTARE</button>
+    <button class="btn secondary" onclick="signUp()">ÎMI FAC CONT GRATUIT</button>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+
+  <div class="card hidden" id="profileCard">
+    <p class="lead" id="who"></p>
+    <div class="balance">
+      <div><b id="coins">0</b><span>🪙 coins</span></div>
+      <div><b id="freeEps">0</b><span>🎟 episoade gratuite</span></div>
+      <div><b id="vip">Inactiv</b><span>✦ VIP</span></div>
+      <div><b id="spins">0</b><span>🎡 rotiri bonus</span></div>
+    </div>
+    <a class="btn" href="vip.html">VEZI PACHETELE VIP</a>
+    <a class="btn secondary" href="index.html#roata">ROATA NOROCULUI</a>
+    <button class="btn secondary" onclick="signOut()">DECONECTARE</button>
+    <div id="msg2" aria-live="polite"></div>
+  </div>
+</main>
+<footer>
+  <span>© 2026 SCENA · Povești fără limite.</span>
+  <nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="contact.html">Contact</a></nav>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+<script>
+const msg = (t) => { document.getElementById("msg").textContent = t; };
+function creds() {
+  return { email: document.getElementById("email").value.trim(),
+           password: document.getElementById("password").value };
+}
+async function signUp() {
+  const { email, password } = creds();
+  if (!email || password.length < 6) return msg("Completează e-mailul și o parolă de minimum 6 caractere.");
+  msg("Se creează contul...");
+  const { data, error } = await scenaSupabase().auth.signUp({ email, password });
+  if (error) return msg("Nu am putut crea contul: " + error.message);
+  if (data.session) { msg("Cont creat! Bine ai venit pe SCENA."); render(); }
+  else msg("Cont creat! Verifică-ți e-mailul și confirmă înregistrarea, apoi conectează-te.");
+}
+async function signIn() {
+  const { email, password } = creds();
+  if (!email || !password) return msg("Completează e-mailul și parola.");
+  msg("Te conectăm...");
+  const { error } = await scenaSupabase().auth.signInWithPassword({ email, password });
+  if (error) return msg("Conectare eșuată: " + error.message);
+  render();
+}
+async function signOut() {
+  await scenaSupabase().auth.signOut();
+  render();
+}
+async function render() {
+  const user = await scenaUser();
+  document.getElementById("authCard").classList.toggle("hidden", !!user);
+  document.getElementById("profileCard").classList.toggle("hidden", !user);
+  if (!user) {
+    document.getElementById("title").textContent = "Bine ai venit pe SCENA";
+    return;
+  }
+  const p = await scenaProfile();
+  document.getElementById("title").textContent = "Contul meu";
+  document.getElementById("lead").textContent = "Soldul și premiile tale, salvate pe cont.";
+  document.getElementById("who").textContent = "Conectat ca " + user.email;
+  if (p) {
+    document.getElementById("coins").textContent = p.coins;
+    document.getElementById("freeEps").textContent = p.free_episodes;
+    document.getElementById("spins").textContent = p.extra_spins;
+    document.getElementById("vip").textContent =
+      p.vip_until && new Date(p.vip_until) > new Date()
+        ? "Activ până la " + new Date(p.vip_until).toLocaleDateString("ro-RO")
+        : "Inactiv";
+  }
+}
+render();
+</script>
+</body>
+</html>

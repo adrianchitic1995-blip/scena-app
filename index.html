@@ -8,7 +8,7 @@
 <meta property="og:title" content="SCENA — Povești fără limite">
 <meta property="og:description" content="Mini-seriale cinematografice românești. Descoperă Regatul Umbrelor și celelalte povești SCENA.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85">
+<meta property="og:image" content="https://adrianchitic1995-blip.github.io/scena-app/images/regatul-hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>SCENA — Povești fără limite</title>
 <style>
@@ -32,7 +32,7 @@ main{max-width:1440px;margin:auto}
 .hero{margin:20px 4.5% 0;min-height:435px;border-radius:7px;overflow:hidden;position:relative;background:
 linear-gradient(90deg,rgba(8,7,10,.98) 0%,rgba(8,7,10,.84) 36%,rgba(8,7,10,.12) 100%),
 linear-gradient(0deg,rgba(8,7,10,.72),transparent 65%),
-url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center 43%/cover}
+url('images/regatul-hero.jpg') center 43%/cover}
 .hero:after{content:"";position:absolute;inset:0;border:1px solid #d8b36b33;pointer-events:none;border-radius:7px}
 .hero-content{position:relative;z-index:1;max-width:540px;padding:74px 6% 60px}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
@@ -78,6 +78,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:25px 5.5%;displa
 footer nav{display:flex;gap:16px}
 footer a:hover{color:var(--gold)}
 .bottom-nav{display:none}
+.continue{display:none;margin:22px 4.5% 0;padding:16px 20px;border:1px solid #74543b;border-radius:6px;background:linear-gradient(110deg,#211722,#141017);align-items:center;justify-content:space-between;gap:16px}.continue.show{display:flex}.continue h2{font:19px Georgia,serif;margin:0 0 4px}.continue p{color:var(--muted);font-size:11px;margin:0}.continue .primary{white-space:nowrap}
 .empty{display:none;color:var(--muted);font-size:13px;padding:20px 0}
 @media(max-width:850px){.nav{display:none}.hero{min-height:400px;margin:12px 3% 0;background-position:58% center}.hero-content{padding:60px 7% 48px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.section{padding-left:4%;padding-right:4%}.vip-strip{margin-left:4%;margin-right:4%}}
 @media(max-width:560px){body{padding-bottom:72px}.topbar{height:58px;padding:0 4%}.brand{font-size:23px}.vip-btn{padding:8px 10px;font-size:9px}.hero{min-height:385px;margin:10px 10px 0;background-position:62% center}.hero-content{padding:55px 22px 40px}.hero p{font-size:12px;max-width:285px}.hero h1{font-size:43px}.secondary{margin-left:4px;padding:12px 12px}.section{padding:28px 14px 0}.section h2{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.poster .poster-title{font-size:20px}.card-info strong{font-size:14px}.vip-strip{margin:32px 14px 0;padding:19px;display:block}.vip-strip h2{font-size:23px}.vip-strip p{font-size:11px;margin-bottom:15px}.wheel-wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 16px}.wheel{width:190px;height:190px}.wheel-copy h3{font-size:22px}.wheel-copy p{font-size:11px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;background:#100e12f5;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center;backdrop-filter:blur(12px)}.bottom-nav a{font-size:9px;color:#b7adb2;text-align:center}.bottom-nav b{display:block;color:var(--gold);font-size:16px;margin-bottom:3px}footer{padding:22px 15px;margin-top:35px;display:block;text-align:center;line-height:2}footer nav{justify-content:center}}
@@ -92,13 +93,18 @@ footer a:hover{color:var(--gold)}
 <main id="acasa">
 <section class="hero">
   <div class="hero-content">
-    <div class="eyebrow">SCENA ORIGINAL • FANTASY</div>
+    <div class="eyebrow">SCENA ORIGINAL • EPISODUL 1 DISPONIBIL</div>
     <h1>Regatul<br>Umbrelor</h1>
     <p>O iubire interzisă. Un regat blestemat. Un secret care poate schimba destinele tuturor.</p>
-    <div class="meta">FANTASY&nbsp;&nbsp; • &nbsp;&nbsp;MISTER&nbsp;&nbsp; • &nbsp;&nbsp;ROMANTIC&nbsp;&nbsp; • &nbsp;&nbsp;2026</div>
-    <a class="primary" href="serial.html?id=regatul-umbrelor">▶ &nbsp; DESCOPERĂ SERIALUL</a>
-    <a class="secondary" href="#seriale">EXPLOREAZĂ</a>
+    <div class="meta">FANTASY • MISTER • ROMANTIC • VERTICAL 9:16 • EPISOADE DE 1–2 MIN</div>
+    <a class="primary" href="watch.html?id=regatul-umbrelor&ep=1">▶ &nbsp; VEZI EPISODUL 1 GRATUIT</a>
+    <a class="secondary" href="serial.html?id=regatul-umbrelor">DETALII SERIAL</a>
   </div>
+</section>
+
+<section class="continue" id="continueWatching">
+  <div><h2>Continuă vizionarea</h2><p id="continueText"></p></div>
+  <a class="primary" id="continueLink" href="#">▶ CONTINUĂ</a>
 </section>
 
 <section class="section" id="seriale">
@@ -130,7 +136,7 @@ footer a:hover{color:var(--gold)}
   <nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="contact.html">Contact</a></nav>
 </footer>
 <nav class="bottom-nav"><a href="#acasa"><b>⌂</b>Acasă</a><a href="#seriale"><b>▤</b>Seriale</a><a href="#vip"><b>✦</b>VIP</a><a href="#roata"><b>◉</b>Surprize</a></nav>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 const catalogEl = document.getElementById("catalog");
 catalogEl.innerHTML = SCENA_CATALOG.map((show) => {
@@ -142,6 +148,18 @@ catalogEl.innerHTML = SCENA_CATALOG.map((show) => {
     <div class="poster-title">${show.title}<span class="poster-sub">${show.posterSub}</span></div></div>
     <div class="card-info"><strong>${show.title}</strong><span>${show.genre} · ${show.status}</span></div></a>`;
 }).join("");
+
+try {
+  const progress = JSON.parse(localStorage.getItem("scena-progress") || "null");
+  if (progress && progress.id && progress.ep) {
+    const show = scenaFindShow(progress.id);
+    if (show) {
+      document.getElementById("continueText").textContent = show.title + " · Episodul " + progress.ep;
+      document.getElementById("continueLink").href = "watch.html?id=" + encodeURIComponent(progress.id) + "&ep=" + progress.ep;
+      document.getElementById("continueWatching").classList.add("show");
+    }
+  }
+} catch (e) {}
 
 let activeFilter = "Toate";
 const cards = [...document.querySelectorAll(".card")];

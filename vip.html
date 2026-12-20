@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENA VIP — Pachete și coins</title>
+<meta name="description" content="Pachetele SCENA VIP și coins: deblochează toate episoadele mini-serialelor cinematografice românești, fără reclame.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0d0a10;--panel:#17121a;--line:#33252b;--gold:#d8b36b;--gold2:#e8c98c;--muted:#a99aa0;--wine:#64283d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5efe8;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 5.5%;border-bottom:1px solid var(--line)}
+.brand{font:26px Georgia,serif;letter-spacing:3px;color:var(--gold2)}
+.brand small{display:block;font:8px Arial;letter-spacing:3px;color:var(--muted);margin-top:2px}
+.back{font-size:11px;letter-spacing:1.5px;color:var(--gold)}
+main{max-width:1080px;margin:0 auto;padding:44px 20px 70px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+h1{font:44px/1.1 Georgia,serif;margin:10px 0}
+.lead{color:#c7b9b6;font-size:14px;line-height:1.7;max-width:640px}
+h2{font:28px Georgia,serif;margin:48px 0 6px;color:var(--gold2)}
+.sub{color:var(--muted);font-size:12px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(160deg,#1d1520,#120e14);border:1px solid var(--line);border-radius:8px;padding:26px 22px;display:flex;flex-direction:column}
+.card.pop{border-color:#9a7541;box-shadow:0 0 0 1px #9a7541,0 14px 34px #000a;position:relative}
+.badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,#8a653d,#5b3b26);color:#fff3d6;font-size:9px;letter-spacing:2px;padding:5px 12px;border-radius:12px;white-space:nowrap}
+.card h3{font:21px Georgia,serif;margin:0 0 4px}
+.price{font:34px Georgia,serif;color:var(--gold2);margin:12px 0 2px}
+.price small{font:12px Arial;color:var(--muted)}
+.card ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+.card li{font-size:13px;color:#d8ccd2;padding:7px 0 7px 22px;position:relative;line-height:1.5}
+.card li:before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:11px}
+.buy{display:block;text-align:center;background:linear-gradient(120deg,#8a653d,#5b3b26);border:1px solid #9a7541;color:#fff3d6;padding:13px;border-radius:4px;font-size:11px;letter-spacing:2px;cursor:pointer;width:100%}
+.buy:hover{filter:brightness(1.15)}
+.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.coin{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 16px;text-align:center}
+.coin .amount{font:24px Georgia,serif;color:var(--gold2)}
+.coin .per{font-size:11px;color:var(--muted);margin:6px 0 14px;line-height:1.6}
+.rules{background:linear-gradient(120deg,#17121a,#100e12);border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:44px}
+.rules p{font-size:13px;color:#c7b9b6;line-height:1.8;margin:6px 0}
+.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:26px}
+#msg{min-height:20px;color:var(--gold2);font-size:13px;margin-top:18px;text-align:center}
+footer{border-top:1px solid var(--line);padding:22px 5.5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#81777d;font-size:10px}
+footer nav{display:flex;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.coins{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">SCENA<small>POVEȘTI FĂRĂ LIMITE</small></a>
+  <a class="back" href="index.html">← ÎNAPOI LA SERIALE</a>
+</header>
+<main>
+  <div class="eyebrow">EXPERIENȚĂ EXCLUSIVĂ</div>
+  <h1>SCENA VIP</h1>
+  <p class="lead">Deblochează toate episoadele, urmărește poveștile fără reclame și primești coins bonus în fiecare lună. Primele 5 episoade din fiecare serial rămân gratuite pentru toată lumea.</p>
+
+  <h2>Pachete VIP</h2>
+  <p class="sub">Abonament lunar, anulabil oricând.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>VIP Start</h3>
+      <div class="price">19,99 lei<small> / lună</small></div>
+      <ul>
+        <li>Toate episoadele deblocate</li>
+        <li>Fără reclame</li>
+        <li>100 coins bonus lunar</li>
+      </ul>
+      <button class="buy" onclick="choose('VIP Start — 19,99 lei/lună')">ALEGE VIP START</button>
+    </div>
+    <div class="card pop">
+      <div class="badge">CEL MAI ALES</div>
+      <h3>VIP Plus</h3>
+      <div class="price">34,99 lei<small> / lună</small></div>
+      <ul>
+        <li>Tot ce include VIP Start</li>
+        <li>300 coins bonus lunar</li>
+        <li>Episoade noi cu 24h mai devreme</li>
+        <li>O rotire bonus la roata norocului, zilnic</li>
+      </ul>
+      <button class="buy" onclick="choose('VIP Plus — 34,99 lei/lună')">ALEGE VIP PLUS</button>
+    </div>
+    <div class="card">
+      <h3>VIP Premium</h3>
+      <div class="price">54,99 lei<small> / lună</small></div>
+      <ul>
+        <li>Tot ce include VIP Plus</li>
+        <li>800 coins bonus lunar</li>
+        <li>Acces la seriale exclusive VIP</li>
+        <li>Insignă Premium pe profil</li>
+      </ul>
+      <button class="buy" onclick="choose('VIP Premium — 54,99 lei/lună')">ALEGE VIP PREMIUM</button>
+    </div>
+  </div>
+
+  <h2>Pachete coins</h2>
+  <p class="sub">Fără abonament. Un episod deblocat costă 30 coins și rămâne al tău.</p>
+  <div class="coins">
+    <div class="coin"><div class="amount">🪙 100</div><div class="per">coins<br>≈ 3 episoade</div><button class="buy" onclick="choose('100 coins — 9,99 lei')">9,99 LEI</button></div>
+    <div class="coin"><div class="amount">🪙 300</div><div class="per">coins<br>≈ 10 episoade</div><button class="buy" onclick="choose('300 coins — 24,99 lei')">24,99 LEI</button></div>
+    <div class="coin"><div class="amount">🪙 800</div><div class="per">coins<br>≈ 26 episoade</div><button class="buy" onclick="choose('800 coins — 54,99 lei')">54,99 LEI</button></div>
+    <div class="coin"><div class="amount">🪙 2.000</div><div class="per">coins<br>≈ 66 episoade</div><button class="buy" onclick="choose('2.000 coins — 109,99 lei')">109,99 LEI</button></div>
+  </div>
+
+  <div class="rules">
+    <p><strong style="color:var(--gold2)">Cum funcționează deblocarea:</strong> primele 5 episoade din fiecare serial sunt gratuite. După aceea, un episod costă 30 coins, sau îl vezi gratuit cu VIP, cu un episod gratuit câștigat la <a href="index.html#roata" style="color:var(--gold)">roata norocului</a> ori după o reclamă.</p>
+    <p>Coins câștigați la roată se adaugă la soldul tău și pot fi folosiți la deblocarea episoadelor.</p>
+  </div>
+
+  <div id="msg" aria-live="polite"></div>
+  <p class="note">Plățile și conturile SCENA se lansează în curând. Până atunci, episoadele disponibile se văd gratuit, iar roata norocului îți adună coins în fiecare zi. Prețurile includ TVA și pot fi ajustate la lansarea plăților.</p>
+</main>
+<footer>
+  <span>© 2026 SCENA · Povești fără limite.</span>
+  <nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="contact.html">Contact</a></nav>
+</footer>
+<script>
+function choose(pack) {
+  try { localStorage.setItem("scena-vip-interest", pack); } catch (e) {}
+  document.getElementById("msg").textContent = "Ai ales " + pack + ". Plățile se lansează în curând — îți păstrăm alegerea și te anunțăm la lansare.";
+}
+</script>
+</body>
+</html>

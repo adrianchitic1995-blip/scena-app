@@ -62,14 +62,23 @@ footer{border-top:1px solid var(--line);padding:22px 5.5%;display:flex;justify-c
   </div>
 
   <div class="hidden" id="adminArea">
+    <h2 style="font:22px Georgia,serif;margin:26px 0 4px">Statistici</h2>
     <div class="stats">
-      <div><b id="statUsers">0</b><span>utilizatori</span></div>
-      <div><b id="statVip">0</b><span>VIP activ</span></div>
-      <div><b id="statCoins">0</b><span>coins în solduri</span></div>
+      <div><b id="statUsers">0</b><span>utilizatori total</span></div>
+      <div><b id="statNewToday">0</b><span>utilizatori noi azi</span></div>
+      <div><b id="statNew7">0</b><span>utilizatori noi (7 zile)</span></div>
+      <div><b id="statVip">0</b><span>VIP activi</span></div>
+      <div><b id="statCoins">0</b><span>coins în circulație</span></div>
+      <div><b id="statFreeEps">0</b><span>episoade gratuite nefolosite</span></div>
+      <div><b id="statSpinsToday">—</b><span>rotiri roată azi</span></div>
+      <div><b id="statSpinsTotal">—</b><span>rotiri roată total</span></div>
+      <div><b id="statFavs">—</b><span>favorite totale</span></div>
+      <div><b id="statUnlocks">—</b><span>deblocări totale</span></div>
     </div>
+    <p class="lead" id="topFavs" style="margin-top:14px"></p>
     <div class="toolbar">
       <input type="search" id="search" placeholder="Caută după e-mail…" aria-label="Caută utilizator după e-mail">
-      <button class="btn secondary" onclick="loadUsers()">REÎNCARCĂ</button>
+      <button class="btn secondary" onclick="loadUsers();loadStats()">REÎNCARCĂ</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -85,7 +94,8 @@ footer{border-top:1px solid var(--line);padding:22px 5.5%;display:flex;justify-c
 </main>
 <footer><span>© 2026 SCENA · Povești fără limite.</span><span>Panou intern</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js"></script>
+<script src="data.js?v=6"></script>
+<script src="auth.js?v=2"></script>
 <script>
 let allUsers = [];
 const msg = (t) => { document.getElementById("msg").textContent = t; };
@@ -108,6 +118,7 @@ async function init() {
   document.getElementById("lead").textContent = "Conectat ca " + user.email + " (administrator).";
   document.getElementById("adminArea").classList.remove("hidden");
   await loadUsers();
+  await loadStats();
 }
 
 function deny(text) {
@@ -120,12 +131,47 @@ async function loadUsers() {
   msg("Se încarcă utilizatorii…");
   const { data, error } = await scenaSupabase()
     .from("profiles")
-    .select("id,email,coins,vip_until,free_episodes,extra_spins,is_admin,created_at")
+    .select("id,email,username,coins,vip_until,free_episodes,extra_spins,is_admin,created_at")
     .order("created_at", { ascending: false });
   if (error) return msg("Nu am putut încărca utilizatorii: " + error.message);
   allUsers = data || [];
   msg("");
   renderUsers();
+}
+
+
+async function loadStats() {
+  const sb = scenaSupabase();
+  const today = new Date().toISOString().slice(0, 10);
+  const [spinsToday, spinsTotal, favs, unlocks] = await Promise.all([
+    sb.from("wheel_spins").select("*", { count: "exact", head: true }).eq("spin_date", today),
+    sb.from("wheel_spins").select("*", { count: "exact", head: true }),
+    sb.from("favorites").select("show_id"),
+    sb.from("unlocks").select("*", { count: "exact", head: true })
+  ]);
+  const set = (id, res) => {
+    document.getElementById(id).textContent =
+      res.error ? "—" : (res.count != null ? res.count : (res.data || []).length);
+  };
+  set("statSpinsToday", spinsToday);
+  set("statSpinsTotal", spinsTotal);
+  set("statFavs", favs);
+  set("statUnlocks", unlocks);
+  const topEl = document.getElementById("topFavs");
+  if (!favs.error && favs.data && favs.data.length) {
+    const counts = {};
+    favs.data.forEach((f) => { counts[f.show_id] = (counts[f.show_id] || 0) + 1; });
+    const titleOf = (id) => {
+      const show = (typeof SCENA_CATALOG !== "undefined")
+        ? SCENA_CATALOG.find((x) => x.id === id) : null;
+      return show ? show.title : id;
+    };
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    topEl.textContent = "Top seriale favorite: " +
+      top.map(([id, n]) => titleOf(id) + " (" + n + ")").join(" · ");
+  } else {
+    topEl.textContent = "";
+  }
 }
 
 function renderUsers() {
@@ -135,10 +181,18 @@ function renderUsers() {
   document.getElementById("statVip").textContent = allUsers.filter(vipActive).length;
   document.getElementById("statCoins").textContent =
     allUsers.reduce((sum, u) => sum + (u.coins || 0), 0);
+  const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+  const weekAgo = Date.now() - 7 * 86400000;
+  document.getElementById("statNewToday").textContent =
+    allUsers.filter((u) => u.created_at && new Date(u.created_at) >= startToday).length;
+  document.getElementById("statNew7").textContent =
+    allUsers.filter((u) => u.created_at && new Date(u.created_at).getTime() >= weekAgo).length;
+  document.getElementById("statFreeEps").textContent =
+    allUsers.reduce((sum, u) => sum + (u.free_episodes || 0), 0);
   document.getElementById("emptyState").classList.toggle("hidden", rows.length > 0);
   document.getElementById("usersBody").innerHTML = rows.map((u) => `
     <tr>
-      <td><span class="email">${esc(u.email || "—")}</span>${u.is_admin ? '<span class="admin-badge">ADMIN</span>' : ""}</td>
+      <td><span class="email">${esc(u.username || u.email || "—")}</span>${u.username ? '<br><span style="color:var(--muted);font-size:11px">' + esc(u.email || "") + "</span>" : ""}${u.is_admin ? '<span class="admin-badge">ADMIN</span>' : ""}</td>
       <td>${u.coins || 0}</td>
       <td class="${vipActive(u) ? "vip-on" : "vip-off"}">${vipActive(u) ? "Activ până la " + fmtDate(u.vip_until) : "Inactiv"}</td>
       <td>${u.free_episodes || 0}</td>

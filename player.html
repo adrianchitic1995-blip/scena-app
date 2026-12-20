@@ -1,56 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCENA Player</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#09090d;color:white;font-family:Arial,sans-serif}
-header{padding:20px;font-size:25px;font-weight:bold;color:#d9b36b}
-.player{height:65vh;min-height:400px;background:linear-gradient(160deg,#39243e,#111019);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
-.play{width:75px;height:75px;border-radius:50%;background:#d9b36b;color:#111;font-size:30px;border:0}
-.info{padding:22px}
-.info p{color:#bbb;line-height:1.6}
-.action{display:block;width:100%;padding:15px;margin-top:12px;background:#d9b36b;color:#111;border:0;border-radius:8px;font-weight:bold;font-size:15px}
-a{color:#d9b36b;text-decoration:none}
-</style>
+<title>Player | SCENA</title>
 </head>
 <body>
-<header>SCENA</header>
-<div class="player">
-<div>
-<button class="play" onclick="alert('Videoclipul acestui episod va fi adăugat în curând!')">▶</button>
-<h2 id="titlu">Moștenitoarea</h2>
-<p id="numar">EPISODUL 1</p>
-<p>Regatul Umbrelor</p>
-</div>
-</div>
-<div class="info">
-<h2 id="descriere">Un secret vechi amenință tronul.</h2>
-<p>Urmărește povestea Regatului Umbrelor, exclusiv pe SCENA.</p>
-<button class="action" id="urmator" onclick="urmatorul()">EPISODUL URMĂTOR →</button>
-<p><a href="regatul.html">← Înapoi la episoade</a></p>
-</div>
+<p>Playerul s-a mutat: <a id="link" href="watch.html?id=regatul-umbrelor&amp;ep=1">vezi episodul pe SCENA</a>.</p>
 <script>
-const episoade=[
-{titlu:"Moștenitoarea",descriere:"Un secret vechi amenință tronul."},
-{titlu:"Jurământul",descriere:"O promisiune poate schimba destine."},
-{titlu:"Umbrele se trezesc",descriere:"Pericolul se apropie de regat."}
-];
-let ep=Math.max(1,Math.min(3,Number(new URLSearchParams(location.search).get("ep"))||1));
-function afiseaza(){
-document.getElementById("titlu").textContent=episoade[ep-1].titlu;
-document.getElementById("numar").textContent="EPISODUL "+ep;
-document.getElementById("descriere").textContent=episoade[ep-1].descriere;
-document.getElementById("urmator").textContent=ep===3?"ÎNAPOI LA EPISOADE":"EPISODUL URMĂTOR →";
-}
-function urmatorul(){
-if(ep<3){location.href="player.html?ep="+(ep+1);}
-else{location.href="regatul.html";}
-}
-afiseaza();
+const ep = Math.max(1, Math.min(3, Number(new URLSearchParams(location.search).get("ep")) || 1));
+const target = "watch.html?id=regatul-umbrelor&ep=" + ep;
+document.getElementById("link").href = target;
+location.replace(target);
 </script>
 </body>
 </html>

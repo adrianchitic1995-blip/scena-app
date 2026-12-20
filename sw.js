@@ -1,5 +1,5 @@
 // SCENA — service worker: cache pentru paginile statice (fără videoclipuri)
-const CACHE = "scena-v4";
+const CACHE = "scena-v5";
 const CORE = [
   "./",
   "index.html",
@@ -9,7 +9,7 @@ const CORE = [
   "cont.html",
   "admin.html",
   "data.js?v=6",
-  "auth.js",
+  "auth.js?v=2",
   "manifest.webmanifest",
   "favicon.svg",
   "icons/icon-192.png",

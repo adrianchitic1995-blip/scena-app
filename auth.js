@@ -89,6 +89,66 @@ async function scenaInitHearts(onChange) {
   });
 }
 
+// ── Continuă vizionarea (progres sincronizat pe cont) ─────────────────
+// Tabelul public.progress poate lipsi încă (SQL nerulat în dashboard):
+// toate funcțiile de mai jos eșuează grațios (null/false), fără erori
+// vizibile, iar paginile rămân pe fallback-ul localStorage.
+function scenaLocalProgress() {
+  try {
+    const p = JSON.parse(localStorage.getItem("scena-progress") || "null");
+    return p && p.id && p.ep ? p : null;
+  } catch (e) { return null; }
+}
+function scenaSaveLocalProgress(id, ep, time) {
+  try {
+    localStorage.setItem("scena-progress", JSON.stringify({
+      id: id, ep: ep, time: Math.floor(time) || 0, updatedAt: Date.now()
+    }));
+  } catch (e) {}
+}
+// Toate rândurile de progres ale contului, cel mai recent primul.
+// null = neconectat sau tabel indisponibil (folosește localStorage).
+async function scenaProgressAll() {
+  try {
+    const sb = scenaSupabase();
+    const user = await scenaUser();
+    if (!sb || !user) return null;
+    const { data, error } = await sb.from("progress")
+      .select("show_id,episode,position,updated_at")
+      .eq("user_id", user.id)
+      .order("updated_at", { ascending: false });
+    if (error || !data) return null;
+    return data;
+  } catch (e) { return null; }
+}
+async function scenaProgressFor(showId) {
+  try {
+    const sb = scenaSupabase();
+    const user = await scenaUser();
+    if (!sb || !user) return null;
+    const { data, error } = await sb.from("progress")
+      .select("show_id,episode,position,updated_at")
+      .eq("user_id", user.id).eq("show_id", showId).maybeSingle();
+    if (error || !data) return null;
+    return data;
+  } catch (e) { return null; }
+}
+async function scenaSaveProgress(showId, episode, position) {
+  try {
+    const sb = scenaSupabase();
+    const user = await scenaUser();
+    if (!sb || !user) return false;
+    const { error } = await sb.from("progress").upsert({
+      user_id: user.id,
+      show_id: showId,
+      episode: episode,
+      position: Math.max(0, Math.floor(position) || 0),
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id,show_id" });
+    return !error;
+  } catch (e) { return false; }
+}
+
 // ── Distribuire ───────────────────────────────────────────────────────
 function scenaShareBox(el, opts) {
   if (!el) return;

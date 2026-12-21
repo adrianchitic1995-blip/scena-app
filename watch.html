@@ -63,7 +63,7 @@ p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 <div class="share-box" id="shareBox"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=4"></script>
+<script src="auth.js?v=5"></script>
 <script src="data.js?v=6"></script>
 <script>
 const q = new URLSearchParams(location.search);
@@ -116,24 +116,70 @@ if (show) {
     video.setAttribute("aria-label", show.title + ", episodul " + ep + ": " + episode[0]);
     stage.innerHTML = "";
     stage.appendChild(video);
-    try {
-      const saved = JSON.parse(localStorage.getItem("scena-progress") || "null");
-      if (saved && saved.id === id && saved.ep === ep && saved.time > 5) {
-        video.addEventListener("loadedmetadata", function () {
-          if (saved.time < video.duration - 5) video.currentTime = saved.time;
-        }, { once: true });
+    // Reluare: întâi progresul local, apoi cel de pe cont dacă e mai nou
+    // (alt dispozitiv). Dacă tabelul progress lipsește încă, scenaProgressFor
+    // întoarce null și rămâne doar localStorage, fără erori vizibile.
+    const savedLocal = scenaLocalProgress();
+    const localHere = savedLocal && savedLocal.id === id && savedLocal.ep === ep ? savedLocal : null;
+    let resumeTime = localHere && localHere.time > 5 ? localHere.time : 0;
+    let resumeApplied = false;
+    let applyingResume = false;
+    let userSeeked = false;
+    function applyResume() {
+      if (resumeApplied || !resumeTime || video.readyState < 1) return;
+      if (video.currentTime >= resumeTime) { resumeApplied = true; return; }
+      if (resumeTime < video.duration - 5) {
+        applyingResume = true;
+        video.currentTime = resumeTime;
       }
-    } catch (e) {}
-    const saveProgress = function () {
-      try {
-        localStorage.setItem("scena-progress", JSON.stringify({ id: id, ep: ep, time: Math.floor(video.currentTime) }));
-      } catch (e) {}
+      resumeApplied = true;
+    }
+    video.addEventListener("loadedmetadata", applyResume);
+    video.addEventListener("seeking", function () {
+      if (applyingResume) { applyingResume = false; return; }
+      userSeeked = true;
+    });
+    scenaProgressFor(id).then(function (row) {
+      if (!row || row.episode !== ep || !(Number(row.position) > 5)) return;
+      const accountAt = Date.parse(row.updated_at) || 0;
+      const localAt = localHere ? (localHere.updatedAt || 0) : 0;
+      if (accountAt < localAt) return;
+      resumeTime = Number(row.position);
+      resumeApplied = false;
+      applyResume();
+    }).catch(function () {});
+    // Salvare: local la fiecare timeupdate, pe cont throttled (~5s de
+    // redare) + forțat la pauză, la final și când pagina se ascunde.
+    let lastAccountSave = Date.now();
+    const saveProgress = function (forceAccount) {
+      // Nu suprascrie reluarea înainte să fie aplicată (ex. pauză la 0s).
+      if (!resumeApplied && resumeTime > 5 && !userSeeked && video.currentTime < 5) return;
+      scenaSaveLocalProgress(id, ep, video.currentTime);
+      const now = Date.now();
+      if (forceAccount || now - lastAccountSave >= 5000) {
+        lastAccountSave = now;
+        scenaSaveProgress(id, ep, video.currentTime);
+      }
     };
-    video.addEventListener("timeupdate", saveProgress);
-    video.addEventListener("pause", saveProgress);
+    video.addEventListener("timeupdate", function () { saveProgress(false); });
+    video.addEventListener("pause", function () { saveProgress(true); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") saveProgress(true);
+    });
+    window.addEventListener("pagehide", function () { saveProgress(true); });
     video.addEventListener("ended", function () {
       if (ep < total) {
-        location.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);
+        // Progresul trece la episodul următor, de la început.
+        scenaSaveLocalProgress(id, ep + 1, 0);
+        const go = function () {
+          location.href = "watch.html?id=" + encodeURIComponent(id) + "&ep=" + (ep + 1);
+        };
+        Promise.race([
+          scenaSaveProgress(id, ep + 1, 0),
+          new Promise(function (resolve) { setTimeout(resolve, 800); })
+        ]).then(go, go);
+      } else {
+        saveProgress(true);
       }
     });
   }

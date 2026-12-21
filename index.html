@@ -160,7 +160,7 @@ footer a:hover{color:var(--gold)}
 </footer>
 <nav class="bottom-nav"><a href="#acasa"><b>⌂</b>Acasă</a><a href="#seriale"><b>▤</b>Seriale</a><a href="vip.html"><b>✦</b>VIP</a><a href="#roata"><b>◉</b>Surprize</a></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=4"></script>
+<script src="auth.js?v=5"></script>
 <script src="data.js?v=6"></script>
 <script>
 function cardHTML(show) {
@@ -188,17 +188,35 @@ async function renderListaMea() {
 scenaInitHearts(renderListaMea);
 renderListaMea();
 
-try {
-  const progress = JSON.parse(localStorage.getItem("scena-progress") || "null");
-  if (progress && progress.id && progress.ep) {
-    const show = scenaFindShow(progress.id);
-    if (show) {
-      document.getElementById("continueText").textContent = show.title + " · Episodul " + progress.ep;
-      document.getElementById("continueLink").href = "watch.html?id=" + encodeURIComponent(progress.id) + "&ep=" + progress.ep;
-      document.getElementById("continueWatching").classList.add("show");
-    }
+// Continuă vizionarea: întâi progresul local (instant), apoi cel de pe
+// cont dacă utilizatorul e conectat și progresul de pe cont e mai nou
+// (ex. a vizionat pe alt dispozitiv). Dacă tabelul progress lipsește încă,
+// scenaProgressAll întoarce null și rămâne varianta locală, fără erori.
+function showContinue(showId, episode, position) {
+  const show = scenaFindShow(showId);
+  if (!show || !episode) return false;
+  document.getElementById("continueText").textContent =
+    show.title + " · Episodul " + episode +
+    (position > 5 ? " · reluare de unde ai rămas" : "");
+  document.getElementById("continueLink").href =
+    "watch.html?id=" + encodeURIComponent(showId) + "&ep=" + episode;
+  document.getElementById("continueWatching").classList.add("show");
+  return true;
+}
+const localProgress = scenaLocalProgress();
+if (localProgress) showContinue(localProgress.id, localProgress.ep, localProgress.time);
+scenaProgressAll().then(function (rows) {
+  if (!rows || !rows.length) return;
+  const row = rows.find(function (r) { return scenaFindShow(r.show_id); });
+  if (!row) return;
+  const accountAt = Date.parse(row.updated_at) || 0;
+  const localAt = localProgress ? (localProgress.updatedAt || 0) : 0;
+  if (accountAt < localAt) return;
+  if (showContinue(row.show_id, row.episode, Number(row.position))) {
+    // Sincronizează și local, ca reluarea la poziție să meargă și offline.
+    scenaSaveLocalProgress(row.show_id, row.episode, Number(row.position));
   }
-} catch (e) {}
+}).catch(function () {});
 
 let activeFilter = "Toate";
 const cards = [...document.querySelectorAll("#catalog .card")];

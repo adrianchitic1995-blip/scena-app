@@ -222,7 +222,7 @@ if (show) {
     if (!user) {
       panel.innerHTML = "<h2>Episod blocat</h2>" +
         "<p>Primele 5 episoade sunt gratuite. De la episodul 6, deblochezi cu VIP, 30 de coins sau un episod gratuit de la roată.</p>" +
-        '<a href="cont.html">CONECTEAZĂ-TE / FĂ-ȚI CONT</a>' +
+        '<a href="cont.html?next=' + encodeURIComponent("watch.html?id=" + id + "&ep=" + ep) + '">CONECTEAZĂ-TE / FĂ-ȚI CONT</a>' +
         '<a class="ghost" href="vip.html">VEZI PACHETELE VIP</a>' +
         '<div id="unlockMsg"></div>';
     } else {
@@ -241,6 +241,28 @@ if (show) {
     const bf = document.getElementById("unlockFree");
     if (bf) bf.addEventListener("click", function () { doUnlock("free", bf); });
   }
+  function showLoginPanel() {
+    const panel = document.createElement("div");
+    panel.className = "unlock";
+    const back = encodeURIComponent("watch.html?id=" + id + "&ep=" + ep);
+    panel.innerHTML = "<h2>Continuă gratuit</h2>" +
+      "<p>Primul episod e gratuit fără cont. Creează-ți cont gratuit ca să continui cu episodul " + ep + " și următoarele.</p>" +
+      '<a href="cont.html?next=' + back + '">CREEAZĂ-ȚI CONT GRATUIT</a>' +
+      '<a class="ghost" href="cont.html?next=' + back + '">AM DEJA CONT — CONECTEAZĂ-MĂ</a>' +
+      '<div id="unlockMsg"></div>';
+    stage.innerHTML = "";
+    stage.appendChild(panel);
+  }
+  async function checkFreeAccess() {
+    document.getElementById("placeholderText").textContent = "SE VERIFICĂ ACCESUL...";
+    try {
+      const user = await scenaUser();
+      if (user) { startVideo(); return; }
+      showLoginPanel();
+    } catch (e) {
+      showLoginPanel();
+    }
+  }
   async function checkAccess() {
     document.getElementById("placeholderText").textContent = "SE VERIFICĂ ACCESUL...";
     try {
@@ -257,8 +279,10 @@ if (show) {
       showUnlockPanel(null, null);
     }
   }
-  if (videoSrc && ep <= 5) {
+  if (videoSrc && ep === 1) {
     startVideo();
+  } else if (videoSrc && ep <= 5) {
+    checkFreeAccess();
   } else if (videoSrc) {
     checkAccess();
   } else {

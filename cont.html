@@ -125,6 +125,14 @@ function togglePass() {
   btn.setAttribute("aria-label", show ? "Ascunde parola" : "Arată parola");
 }
 const msg = (t) => { document.getElementById("msg").textContent = t; };
+function goNext() {
+  const next = new URLSearchParams(location.search).get("next");
+  if (next && /^[a-z0-9._-]+\.html(\?[a-z0-9=&%-]*)?$/i.test(next)) {
+    location.href = next;
+    return true;
+  }
+  return false;
+}
 function creds() {
   return { email: document.getElementById("email").value.trim(),
            password: document.getElementById("password").value };
@@ -135,7 +143,7 @@ async function signUp() {
   msg("Se creează contul...");
   const { data, error } = await scenaSupabase().auth.signUp({ email, password });
   if (error) return msg("Nu am putut crea contul: " + error.message);
-  if (data.session) { msg("Cont creat! Bine ai venit pe SCENA."); render(); }
+  if (data.session) { msg("Cont creat! Bine ai venit pe SCENA."); if (!goNext()) render(); }
   else msg("Cont creat! Verifică-ți e-mailul și confirmă înregistrarea, apoi conectează-te.");
 }
 async function signIn() {
@@ -144,7 +152,7 @@ async function signIn() {
   msg("Te conectăm...");
   const { error } = await scenaSupabase().auth.signInWithPassword({ email, password });
   if (error) return msg("Conectare eșuată: " + error.message);
-  render();
+  if (!goNext()) render();
 }
 async function forgotPass() {
   const email = document.getElementById("email").value.trim();

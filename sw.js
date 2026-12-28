@@ -1,5 +1,5 @@
 // SCENA — service worker: cache pentru paginile statice (fără videoclipuri)
-const CACHE = "scena-v13";
+const CACHE = "scena-v14";
 const CORE = [
   "./",
   "index.html",

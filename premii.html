@@ -133,12 +133,9 @@ footer nav{display:flex;gap:16px}
     <button class="btn" id="emailBtn">REVENDICĂ</button>
   </div>
   <div class="card">
-    <div class="info"><h3>♪ Urmărește SCENA pe TikTok</h3><p>Deschide TikTok, dă follow, apoi revendică bonusul.</p></div>
+    <div class="info"><h3>♪ Urmărește SCENA pe TikTok</h3><p>Contul TikTok SCENA se lansează în curând. Bonusul se acordă doar după verificarea follow-ului.</p></div>
     <span class="reward">+20 coins</span>
-    <span style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn ghost" href="https://www.tiktok.com/" target="_blank" rel="noopener">DESCHIDE TIKTOK</a>
-      <button class="btn" id="tiktokBtn">AM DAT FOLLOW</button>
-    </span>
+    <a class="btn ghost" href="https://www.tiktok.com/" target="_blank" rel="noopener">DESCHIDE TIKTOK</a>
   </div>
 
   <h2>Urmărește o dramă nouă</h2>
@@ -270,11 +267,6 @@ function renderOnce() {
     !emailOk, currentUser ? "CONFIRMĂ E-MAILUL" : "FĂ-ȚI CONT");
   document.getElementById("emailBtn").onclick = async () => {
     if (await R.claimOnce("email-verified", 20)) msg("E-mail verificat: +20 coins.");
-    renderAll();
-  };
-  setBtn("tiktokBtn", R.claimed("tiktok-follow"), "REVENDICAT ✓");
-  document.getElementById("tiktokBtn").onclick = async () => {
-    if (await R.claimOnce("tiktok-follow", 20)) msg("Mulțumim pentru follow: +20 coins.");
     renderAll();
   };
 }

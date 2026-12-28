@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09080b">
+<meta name="description" content="Premii SCENA — check-in zilnic, misiuni și coins gratuit pentru episoade.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SCENA">
+<title>Premii | SCENA</title>
+<style>
+:root{--bg:#09080b;--panel:#151218;--gold:#d8b36b;--gold2:#f1d59b;--muted:#a9a0a5;--line:#302832}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f7f1e9;font-family:Inter,Arial,sans-serif;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;border-bottom:1px solid #ffffff0d;background:#09080bf2;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:5px;color:var(--gold);font-weight:bold}
+.brand small{display:block;font:8px Arial;letter-spacing:3.1px;color:#b8aeb0;margin-top:1px}
+.nav{display:flex;gap:20px;font-size:12px;color:#d0c8c8}
+.nav a:hover,.nav a.active{color:var(--gold)}
+main{max-width:860px;margin:auto;padding:28px 18px 10px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font:clamp(30px,6vw,44px)/1.05 Georgia,serif;margin:12px 0 8px}
+.lead{color:#c7b9b6;font-size:13px;line-height:1.7;max-width:560px}
+.balance{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.balance div{border:1px solid #74543b;border-radius:8px;padding:16px 12px;background:linear-gradient(160deg,#1d1520,#120e14);text-align:center}
+.balance b{display:block;font:22px Georgia,serif;color:var(--gold2)}
+.balance span{font-size:10px;color:var(--muted);letter-spacing:1px}
+#accountNote{font-size:12px;color:var(--muted);margin:10px 2px 0}
+#accountNote a{color:var(--gold2);text-decoration:underline}
+h2{font:23px Georgia,serif;margin:32px 0 6px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 14px;line-height:1.6}
+.card{background:linear-gradient(120deg,#17121a,#100e12);border:1px solid var(--line);border-radius:8px;padding:18px;margin:12px 0;display:flex;align-items:center;gap:16px}
+.card .info{flex:1;min-width:0}
+.card h3{font:17px Georgia,serif;margin:0 0 5px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.reward{color:var(--gold2);font-weight:bold;white-space:nowrap}
+.btn{border:0;background:linear-gradient(120deg,#f0d49a,#bd9250);color:#17110c;padding:12px 18px;border-radius:4px;font-weight:700;font-size:10px;letter-spacing:1.2px;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:1px solid #74543b;color:var(--gold2)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0}
+.day{border:1px solid var(--line);border-radius:8px;padding:12px 2px;text-align:center;background:#121015}
+.day b{display:block;font:16px Georgia,serif;color:var(--gold2)}
+.day span{font-size:9px;color:var(--muted);letter-spacing:.5px}
+.day.done{border-color:#3f6b4f;background:#101a13}
+.day.today{border-color:var(--gold)}
+#msg{min-height:20px;color:var(--gold2);font-size:13px;margin:14px 2px}
+.show-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff0d}
+.show-row:last-child{border-bottom:0}
+.show-row .info{flex:1;min-width:0}
+.show-row strong{font:15px Georgia,serif;display:block}
+.show-row p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.bottom-nav{display:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 5.5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#81777d;font-size:10px}
+footer nav{display:flex;gap:16px}
+@media(max-width:560px){
+  .nav{display:none}
+  main{padding:22px 14px 10px}
+  .card{flex-wrap:wrap}
+  .card .btn{width:100%}
+  .day b{font-size:13px}
+  .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:62px;background:#100e12f5;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center;backdrop-filter:blur(12px)}
+  .bottom-nav a{font-size:9px;color:#b7adb2;text-align:center}
+  .bottom-nav a.active{color:var(--gold2)}
+  .bottom-nav b{display:block;color:var(--gold);font-size:16px;margin-bottom:3px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">SCENA<small>POVEȘTI FĂRĂ LIMITE</small></a>
+  <nav class="nav"><a href="index.html">ACASĂ</a><a href="index.html#seriale">SERIALE</a><a href="vip.html">SCENA VIP</a><a href="premii.html" class="active">PREMII</a><a href="cont.html" id="accountLink">CONECTARE</a></nav>
+</header>
+<main>
+  <div class="eyebrow">BONUSURI SCENA</div>
+  <h1>Premii</h1>
+  <p class="lead">Câștigă coins gratuit în fiecare zi și deblochează episoade. Premiile sunt virtuale și nu se pot schimba în bani.</p>
+
+  <div class="balance">
+    <div><b id="balCoins">0</b><span>🪙 COINS</span></div>
+    <div><b id="balFree">0</b><span>🎟 EPISOADE GRATUITE</span></div>
+    <div><b id="balVip">Inactiv</b><span>✦ VIP</span></div>
+  </div>
+  <p id="accountNote"></p>
+  <div id="msg" aria-live="polite"></div>
+
+  <h2>Check-in zilnic</h2>
+  <p class="sub">Intră în fiecare zi și revendică bonusul. Dacă sari o zi, seria o ia de la capăt. În ziua 7 primești 30 de coins — cât un episod.</p>
+  <div class="days" id="checkinDays"></div>
+  <button class="btn" id="checkinBtn">REVENDICĂ BONUSUL DE AZI</button>
+
+  <div class="card">
+    <div class="info"><h3>🍽 Check-in la prânz</h3><p>În fiecare zi între 12:00 și 14:00, revendică bonusul de prânz.</p></div>
+    <span class="reward">+10 coins</span>
+    <button class="btn" id="lunchBtn">REVENDICĂ</button>
+  </div>
+
+  <h2>Misiuni zilnice</h2>
+  <div class="card">
+    <div class="info"><h3>▶ Vizionează un episod</h3><p>Uită-te la un episod până la capăt, în fiecare zi.</p></div>
+    <span class="reward">+5 coins</span>
+    <button class="btn" id="watchBtn">REVENDICĂ</button>
+  </div>
+  <div class="card">
+    <div class="info"><h3>↗ Distribuie un episod</h3><p>Trimite un episod unui prieten, o dată pe zi.</p></div>
+    <span class="reward">+5 coins</span>
+    <button class="btn" id="shareBtn">REVENDICĂ</button>
+  </div>
+  <div class="card">
+    <div class="info"><h3>🎡 Roata norocului</h3><p>O rotire gratuită în fiecare zi. Niciodată rotiri plătite.</p></div>
+    <a class="btn ghost" href="index.html#roata">ÎNVÂRTE ROATA</a>
+  </div>
+
+  <h2>Bonusuri unice</h2>
+  <div class="card">
+    <div class="info"><h3>🎁 Bonus de bun venit</h3><p>Pentru contul tău SCENA, o singură dată.</p></div>
+    <span class="reward">+30 coins</span>
+    <button class="btn" id="welcomeBtn">REVENDICĂ</button>
+  </div>
+  <div class="card">
+    <div class="info"><h3>✉ E-mail verificat</h3><p>Asociază și confirmă adresa de e-mail a contului.</p></div>
+    <span class="reward">+20 coins</span>
+    <button class="btn" id="emailBtn">REVENDICĂ</button>
+  </div>
+  <div class="card">
+    <div class="info"><h3>♪ Urmărește SCENA pe TikTok</h3><p>Deschide TikTok, dă follow, apoi revendică bonusul.</p></div>
+    <span class="reward">+20 coins</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn ghost" href="https://www.tiktok.com/" target="_blank" rel="noopener">DESCHIDE TIKTOK</a>
+      <button class="btn" id="tiktokBtn">AM DAT FOLLOW</button>
+    </span>
+  </div>
+
+  <h2>Urmărește o dramă nouă</h2>
+  <p class="sub">Adaugă un serial în „Lista mea” și primești +10 coins pentru fiecare serial nou urmărit.</p>
+  <div class="card" style="display:block" id="followList"></div>
+
+  <h2>Termină o dramă cap-coadă</h2>
+  <p class="sub">Vizionează toate episoadele disponibile ale unui serial și primești +200 de coins, o singură dată per serial.</p>
+  <div class="card" style="display:block" id="completeList"></div>
+</main>
+<footer>
+  <span>© 2026 SCENA · Povești fără limite.</span>
+  <nav><a href="termeni.html">Termeni</a><a href="confidentialitate.html">Confidențialitate</a><a href="reguli-roata.html">Reguli roata norocului</a><a href="contact.html">Contact</a></nav>
+</footer>
+<nav class="bottom-nav"><a href="index.html"><b>⌂</b>Acasă</a><a href="index.html#seriale"><b>▤</b>Seriale</a><a href="vip.html"><b>✦</b>VIP</a><a href="premii.html" class="active"><b>🎁</b>Premii</a></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js?v=5"></script>
+<script src="data.js?v=9"></script>
+<script src="rewards.js?v=1"></script>
+<script>
+const R = window.scenaRewards;
+const msg = (t) => { document.getElementById("msg").textContent = t; };
+let currentUser = null;
+let favorites = [];
+
+function localWheel() {
+  try {
+    return Object.assign({ coins: 0, vipUntil: 0, freeEpisodes: 0 },
+      JSON.parse(localStorage.getItem("scena-wheel") || "{}"));
+  } catch (e) { return { coins: 0, vipUntil: 0, freeEpisodes: 0 }; }
+}
+
+async function renderBalance() {
+  const note = document.getElementById("accountNote");
+  if (currentUser) {
+    const p = await scenaProfile();
+    if (p) {
+      document.getElementById("balCoins").textContent = p.coins;
+      document.getElementById("balFree").textContent = p.free_episodes;
+      document.getElementById("balVip").textContent =
+        p.vip_until && new Date(p.vip_until) > new Date()
+          ? "Activ" : "Inactiv";
+    }
+    note.textContent = "Soldul e salvat pe contul tău.";
+  } else {
+    const w = localWheel();
+    document.getElementById("balCoins").textContent = w.coins;
+    document.getElementById("balFree").textContent = w.freeEpisodes;
+    document.getElementById("balVip").textContent = w.vipUntil > Date.now() ? "Activ" : "Inactiv";
+    note.innerHTML = 'Coins se salvează în acest browser. <a href="cont.html?next=premii.html">Fă-ți cont gratuit</a> ca să nu-i pierzi.';
+  }
+}
+
+function setBtn(id, done, doneText, disabled, disabledText) {
+  const btn = document.getElementById(id);
+  if (done) { btn.disabled = true; btn.textContent = doneText || "REVENDICAT ✓"; }
+  else if (disabled) { btn.disabled = true; btn.textContent = disabledText; }
+  else { btn.disabled = false; }
+}
+
+function renderCheckin() {
+  const st = R.state();
+  const today = R.todayKey();
+  const yesterday = R.todayKey(-1);
+  const claimedToday = st.lastCheckin === today;
+  // Ziua curentă din serie: dacă ieri a revendicat, seria continuă; altfel ziua 1.
+  let streak = st.streak || 0;
+  if (!claimedToday && st.lastCheckin !== yesterday) streak = 0;
+  const currentDay = claimedToday ? streak : streak + 1; // 1..7 (după ziua 7 o ia de la capăt)
+  const dayIndex = ((currentDay - 1) % 7);
+  document.getElementById("checkinDays").innerHTML = R.CHECKIN.map((coins, i) => {
+    const done = claimedToday ? i <= dayIndex : i < dayIndex;
+    const isToday = i === dayIndex;
+    return '<div class="day' + (done ? " done" : "") + (isToday ? " today" : "") + '">' +
+      "<b>" + (done && !isToday ? "✓" : coins) + "</b><span>ZIUA " + (i + 1) + "</span></div>";
+  }).join("");
+  const btn = document.getElementById("checkinBtn");
+  if (claimedToday) { btn.disabled = true; btn.textContent = "REVENDICAT AZI ✓ — REVINO MÂINE"; }
+  else { btn.disabled = false; btn.textContent = "REVENDICĂ +" + R.CHECKIN[dayIndex] + " COINS (ZIUA " + (dayIndex + 1) + ")"; }
+  btn.onclick = async () => {
+    btn.disabled = true;
+    const coins = R.CHECKIN[dayIndex];
+    const ok = await R.claimOnce("checkin-" + today, coins);
+    if (ok) {
+      const st2 = R.state();
+      st2.streak = dayIndex + 1;
+      st2.lastCheckin = today;
+      R.save(st2);
+      msg("Ai primit " + coins + " coins. Seria ta: ziua " + (dayIndex + 1) + " din 7.");
+    } else msg("Bonusul de azi a fost deja revendicat.");
+    renderAll();
+  };
+}
+
+function renderDaily() {
+  const today = R.todayKey();
+  const st = R.state();
+  const hour = R.bucharestHour();
+  const lunchOpen = hour >= 12 && hour < 14;
+  setBtn("lunchBtn", R.claimed("lunch-" + today), "REVENDICAT ✓",
+    !lunchOpen, "ÎNTRE 12:00–14:00");
+  document.getElementById("lunchBtn").onclick = async () => {
+    if (await R.claimOnce("lunch-" + today, 10)) msg("Bonus de prânz: +10 coins.");
+    renderAll();
+  };
+  setBtn("watchBtn", R.claimed("watch-" + today), "REVENDICAT ✓",
+    st.watchDate !== today, "VEZI UN EPISOD");
+  document.getElementById("watchBtn").onclick = async () => {
+    if (await R.claimOnce("watch-" + today, 5)) msg("Misiune zilnică: +5 coins.");
+    renderAll();
+  };
+  setBtn("shareBtn", R.claimed("share-" + today), "REVENDICAT ✓",
+    st.shareDate !== today, "DISTRIBUIE ÎNTÂI");
+  document.getElementById("shareBtn").onclick = async () => {
+    if (await R.claimOnce("share-" + today, 5)) msg("Mulțumim pentru distribuire: +5 coins.");
+    renderAll();
+  };
+}
+
+function renderOnce() {
+  setBtn("welcomeBtn", R.claimed("welcome"), "REVENDICAT ✓",
+    !currentUser, "FĂ-ȚI CONT");
+  document.getElementById("welcomeBtn").onclick = async () => {
+    if (await R.claimOnce("welcome", 30)) msg("Bonus de bun venit: +30 coins.");
+    renderAll();
+  };
+  const emailOk = !!(currentUser && (currentUser.email_confirmed_at || currentUser.confirmed_at));
+  setBtn("emailBtn", R.claimed("email-verified"), "REVENDICAT ✓",
+    !emailOk, currentUser ? "CONFIRMĂ E-MAILUL" : "FĂ-ȚI CONT");
+  document.getElementById("emailBtn").onclick = async () => {
+    if (await R.claimOnce("email-verified", 20)) msg("E-mail verificat: +20 coins.");
+    renderAll();
+  };
+  setBtn("tiktokBtn", R.claimed("tiktok-follow"), "REVENDICAT ✓");
+  document.getElementById("tiktokBtn").onclick = async () => {
+    if (await R.claimOnce("tiktok-follow", 20)) msg("Mulțumim pentru follow: +20 coins.");
+    renderAll();
+  };
+}
+
+function renderShows() {
+  const st = R.state();
+  document.getElementById("followList").innerHTML = SCENA_CATALOG.map((show) => {
+    const key = "follow-" + show.id;
+    const done = R.claimed(key);
+    const isFav = favorites.includes(show.id);
+    const btn = done
+      ? '<button class="btn" disabled>REVENDICAT ✓</button>'
+      : isFav
+        ? '<button class="btn" data-follow="' + show.id + '">REVENDICĂ +10</button>'
+        : '<button class="btn" data-follow="' + show.id + '">♥ URMĂREȘTE +10</button>';
+    return '<div class="show-row"><div class="info"><strong>' + show.title + "</strong><p>" +
+      show.meta + "</p></div>" + btn + "</div>";
+  }).join("");
+  document.querySelectorAll("[data-follow]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      const showId = btn.dataset.follow;
+      if (!favorites.includes(showId)) {
+        const result = await scenaToggleFavorite(showId);
+        if (result === "login") { location.href = "cont.html?next=premii.html"; return; }
+        if (result === "added") favorites.push(showId);
+      }
+      if (await R.claimOnce("follow-" + showId, 10)) msg("Serial urmărit: +10 coins.");
+      renderAll();
+    });
+  });
+
+  document.getElementById("completeList").innerHTML = SCENA_CATALOG.map((show) => {
+    const available = show.episodes.map((ep, i) => ep[2] ? i + 1 : 0).filter(Boolean);
+    const watched = (st.watched[show.id] || []).filter((ep) => available.includes(ep));
+    const done = R.claimed("complete-" + show.id);
+    const complete = available.length > 0 && watched.length >= available.length;
+    const btn = done
+      ? '<button class="btn" disabled>REVENDICAT ✓</button>'
+      : complete
+        ? '<button class="btn" data-complete="' + show.id + '">REVENDICĂ +200</button>'
+        : '<button class="btn" disabled>' + watched.length + "/" + available.length + " EPISOADE</button>";
+    return '<div class="show-row"><div class="info"><strong>' + show.title + "</strong><p>" +
+      (available.length
+        ? "Ai vizionat " + watched.length + " din " + available.length + " episoade disponibile."
+        : "Episoadele apar în curând.") +
+      "</p></div>" + btn + "</div>";
+  }).join("");
+  document.querySelectorAll("[data-complete]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      if (await R.claimOnce("complete-" + btn.dataset.complete, 200)) {
+        msg("Dramă terminată cap-coadă: +200 coins. Felicitări!");
+      }
+      renderAll();
+    });
+  });
+}
+
+async function renderAll() {
+  await renderBalance();
+  renderCheckin();
+  renderDaily();
+  renderOnce();
+  renderShows();
+}
+
+(async function init() {
+  try { currentUser = await scenaUser(); } catch (e) { currentUser = null; }
+  if (currentUser) {
+    await scenaMigrateWheel();
+    favorites = (await scenaFavoriteIds()) || [];
+  }
+  renderAll();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

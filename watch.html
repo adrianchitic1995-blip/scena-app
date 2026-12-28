@@ -64,7 +64,8 @@ p{color:#bdb3bb;line-height:1.6;margin:6px 0}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=5"></script>
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="rewards.js?v=1"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const id = q.get("id");
@@ -80,6 +81,9 @@ if (show) {
   document.getElementById("seriesTitle").textContent = show.title + " · EPISODUL " + String(ep).padStart(2, "0");
   document.getElementById("episodeDesc").textContent = episode[1];
   document.getElementById("back").href = "serial.html?id=" + encodeURIComponent(id);
+  document.getElementById("shareBox").addEventListener("click", function () {
+    if (window.scenaRewards) scenaRewards.markShared();
+  });
   scenaShareBox(document.getElementById("shareBox"), {
     title: show.title + " · Episodul " + ep + " | SCENA",
     text: "Uită-te la „" + show.title + "”, episodul " + ep + " („" + episode[0] + "”), pe SCENA:",
@@ -161,13 +165,19 @@ if (show) {
         scenaSaveProgress(id, ep, video.currentTime);
       }
     };
-    video.addEventListener("timeupdate", function () { saveProgress(false); });
+    video.addEventListener("timeupdate", function () {
+      saveProgress(false);
+      if (window.scenaRewards && video.duration && video.currentTime >= video.duration * 0.92) {
+        scenaRewards.markWatched(id, ep);
+      }
+    });
     video.addEventListener("pause", function () { saveProgress(true); });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "hidden") saveProgress(true);
     });
     window.addEventListener("pagehide", function () { saveProgress(true); });
     video.addEventListener("ended", function () {
+      if (window.scenaRewards) scenaRewards.markWatched(id, ep);
       if (ep < total) {
         // Progresul trece la episodul următor, de la început.
         scenaSaveLocalProgress(id, ep + 1, 0);
